@@ -53,3 +53,18 @@ The API handled 100 concurrent users with no failures. Throughput increased to a
 | RPS | 7.9 | 24.1 | 47.2 |
 | Avg response | 86.62 ms | 92.16 ms | 90.42 ms |
 | 95th percentile | 1000 ms | 1000 ms | 1000 ms |
+
+## Conclusion
+
+The Locust load tests showed that the FastAPI application handled increasing traffic successfully.
+The API was tested with 20, 50, and 100 concurrent users. In all three tests, the failure rate remained at 0%.
+As the number of users increased, the throughput also increased from 7.9 requests/second with 20 users to 47.2 requests/second with 100 users.
+The average response time stayed relatively stable at around 86–92 ms. Most normal endpoints responded in only a few milliseconds. The 95th percentile remained around 1000 ms because the `/slow` endpoint intentionally delays its response by one second.
+Overall, the API remained stable under the tested load and showed good performance up to 100 concurrent users.
+
+## Test Summary
+
+| Users | Ramp-up | Failures | RPS | Avg Response | 95th Percentile |
+| 20 | 2/s | 0% | 7.9 | 86.62 ms | 1000 ms |
+| 50 | 5/s | 0% | 24.1 | 92.16 ms | 1000 ms |
+| 100 | 10/s | 0% | 47.2 | 90.42 ms | 1000 ms |
