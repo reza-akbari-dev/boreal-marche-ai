@@ -296,6 +296,109 @@ def build_basket_features(observation_df):
 
     return basket_features
 
+## Add category-mix features.
+def build_category_features(observation_df):
+    df = observation_df.copy()
+
+    # Simple product categories based on Description
+    def get_category(description):
+        description = str(description).upper()
+
+        if (
+            "CHRISTMAS" in description
+            or "XMAS" in description
+        ):
+            return "CHRISTMAS"
+
+        elif (
+            "KITCHEN" in description
+            or "MUG" in description
+            or "CUP" in description
+            or "PLATE" in description
+            or "BOWL" in description
+        ):
+            return "KITCHEN"
+
+        elif (
+            "BAG" in description
+            or "PURSE" in description
+        ):
+            return "BAG"
+
+        elif (
+            "CARD" in description
+            or "PAPER" in description
+            or "NOTEBOOK" in description
+        ):
+            return "PAPER_CARD"
+
+        elif (
+            "CANDLE" in description
+            or "HEART" in description
+            or "LANTERN" in description
+            or "FRAME" in description
+            or "DECORATION" in description
+        ):
+            return "HOME_DECOR"
+
+        else:
+            return "OTHER"
+
+    df["category"] = df["Description"].apply(
+        get_category
+    )
+
+    # Number of different categories bought by each customer
+    category_count = (
+        df.groupby("Customer ID")["category"]
+        .nunique()
+        .rename("unique_categories")
+    )
+
+    # Number of rows purchased in each category
+    category_counts = (
+        df.groupby(
+            ["Customer ID", "category"]
+        )
+        .size()
+        .unstack(fill_value=0)
+    )
+
+    # Convert category counts to ratios
+    category_ratios = category_counts.div(
+        category_counts.sum(axis=1),
+        axis=0
+    )
+
+    category_ratios = category_ratios.add_prefix(
+        "category_ratio_"
+    )
+
+    # Most common category
+    main_category = (
+        df.groupby("Customer ID")["category"]
+        .agg(lambda x: x.mode().iloc[0])
+        .rename("main_category")
+    )
+
+    # Ratio of purchases belonging to main category
+    main_category_ratio = (
+        category_ratios.max(axis=1)
+        .rename("main_category_ratio")
+    )
+
+    category_features = pd.concat(
+        [
+            category_count,
+            main_category,
+            main_category_ratio,
+            category_ratios
+        ],
+        axis=1
+    ).reset_index()
+
+    return category_features
+
 if __name__ == "__main__":
     df = load_data()
 
@@ -339,6 +442,10 @@ if __name__ == "__main__":
         observation_df
     )
 
+    category_features = build_category_features(
+    observation_df
+    )
+
     behavior_features = build_behavior_features(
         observation_df,
         cutoff_date
@@ -354,6 +461,12 @@ if __name__ == "__main__":
         basket_features,
         on="Customer ID",
         how="left"
+    )
+
+    customer_features = customer_features.merge(
+    category_features,
+    on="Customer ID",
+    how="left"
     )
 
     print("\nMissing values after recent activity fill:")
@@ -373,3 +486,13 @@ if __name__ == "__main__":
     print(GOLD_PATH)
     print("Rows:", len(customer_features))
     print("Columns:", len(customer_features.columns))
+
+    #temprory
+    print("\nCategory features:")
+    print(category_features.head())
+
+    print("\nFinal number of columns:")
+    print(len(customer_features.columns))
+
+    print("\nFinal columns:")
+    print(customer_features.columns.tolist())

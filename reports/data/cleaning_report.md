@@ -63,3 +63,80 @@ These rows cannot be linked to a specific customer. Since Head A predicts custom
 - Before: 1,041,670 rows
 - Removed: 236,121 rows
 - After: 805,549 rows
+
+### Missing Description Check
+
+After applying Rules 1–4, there were no remaining rows with missing `Description`.
+
+**Result:**
+
+- Missing Description after Rule 4: 0 rows
+
+Therefore, no additional removal rule was required for missing descriptions.
+
+### Rule 5 — Remove Service / Non-Product SKUs
+
+**Condition:**  
+Rows whose `StockCode` exactly matches known service or non-product codes:
+
+- `POST`
+- `C2`
+- `BANK CHARGES`
+- `ADJUST`
+- `M`
+- `D`
+- `DOT`
+
+**Reason:**  
+These codes represent postage, carriage, bank charges, manual adjustments, discounts, or other non-retail activity rather than normal sellable products. Exact StockCode matching is used to avoid removing legitimate products whose descriptions contain words such as "CARRIAGE".
+
+**Result:**
+
+- Before: 805,549 rows
+- Removed: 2,885 rows
+- After: 802,664 rows
+
+### Outlier Treatment
+
+Extreme values in `Quantity` and `Price` were inspected after the main
+cleaning rules.
+
+#### Quantity
+
+- Maximum quantity: 80,995
+- Transactions with Quantity > 5,000: 30
+- Customers involved: 7
+- Invoices involved: 12
+
+The extreme quantity records correspond to valid product StockCodes and
+appear to represent large wholesale purchases. Therefore, they were
+retained.
+
+#### Price
+
+- Maximum unit price: 649.50
+- Transactions with Price > 250: 42
+
+The high-price records correspond to identifiable retail products, such
+as picnic baskets and kitchen cabinets. No remaining service or
+adjustment StockCodes were found among these extreme values.
+
+#### Decision
+
+No positive-value outliers were removed solely because of their
+magnitude. Extreme values may be handled later during feature
+engineering using transformations, robust statistics, or feature
+capping where appropriate.
+
+## Final Cleaning Summary
+
+- Original rows: 1,067,371
+- Final cleaned rows: 802,661
+- Cancelled invoices removed
+- Non-positive quantities removed
+- Non-positive prices removed
+- Missing Customer IDs removed
+- Service/non-product SKUs removed
+- Product descriptions canonicalized
+- Extreme positive quantity and price values inspected and retained
+- Final cleaned dataset saved as Parquet
