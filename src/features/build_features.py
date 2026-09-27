@@ -3,6 +3,7 @@ import pandas as pd
 
 
 SILVER_PATH = Path("data/silver/retail_clean.parquet")
+GOLD_PATH = Path("data/gold/customer_features.parquet")
 
 
 def load_data():
@@ -305,12 +306,11 @@ if __name__ == "__main__":
 
     observation_df, label_df, cutoff_date = create_time_windows(df)
 
-    customer_features= build_customer_features(
+    customer_features = build_customer_features(
         observation_df,
         cutoff_date
     )
 
-   
     customer_features = create_target(
         customer_features,
         label_df
@@ -326,7 +326,6 @@ if __name__ == "__main__":
         on="Customer ID",
         how="left"
     )
-    
 
     customer_features["has_repeat_order"] = (
         customer_features["frequency"] > 1
@@ -339,9 +338,10 @@ if __name__ == "__main__":
     basket_features = build_basket_features(
         observation_df
     )
+
     behavior_features = build_behavior_features(
-    observation_df,
-    cutoff_date
+        observation_df,
+        cutoff_date
     )
 
     customer_features = customer_features.merge(
@@ -356,25 +356,20 @@ if __name__ == "__main__":
         how="left"
     )
 
-    print("\nCustomer features:")
-    print(customer_features.head())
-
-    print("\nTotal columns:")
-    print(len(customer_features.columns))
-
-    print("\nTarget distribution:")
-    print(customer_features["target"].value_counts())
-    print("\nCustomer features with behavior:")
-    print(customer_features.head())
-
-    print("\nTotal columns:")
-    print(len(customer_features.columns))
-
-    print("\nAll columns:")
-    print(customer_features.columns.tolist())
-
-    print("\nMissing values:")
-    print(customer_features.isna().sum())
-
     print("\nMissing values after recent activity fill:")
     print(customer_features.isna().sum())
+
+    GOLD_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    customer_features.to_parquet(
+        GOLD_PATH,
+        index=False
+    )
+
+    print("\nGold feature table saved:")
+    print(GOLD_PATH)
+    print("Rows:", len(customer_features))
+    print("Columns:", len(customer_features.columns))
