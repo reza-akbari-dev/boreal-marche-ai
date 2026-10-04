@@ -19,6 +19,16 @@ from sklearn.metrics import (
 from sklearn.linear_model import LogisticRegression
 from sklearn.base import clone
 from pathlib import Path
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import (
+    RandomForestClassifier,
+    ExtraTreesClassifier
+)
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.ensemble import AdaBoostClassifier
 
 GOLD_PATH = Path(
     "data/gold/customer_features.parquet"
@@ -280,9 +290,9 @@ def evaluate_business_baseline(
     fit_times = []
 
     for train_index, validation_index in get_cv_splits(
-    cv,
-    X_train,
-    y_train
+        cv,
+        X_train,
+        y_train
     ):
         X_fold_val = X_train.iloc[validation_index]
         y_fold_val = y_train.iloc[validation_index]
@@ -351,6 +361,26 @@ def evaluate_business_baseline(
         np.mean(fit_times)
     )
 
+    return {
+        "model": "Business Rule",
+        "pr_auc": np.mean(pr_auc_scores),
+        "roc_auc": np.mean(roc_auc_scores),
+        "brier_score": np.mean(brier_scores),
+        "recall_top_10": np.mean(
+            recall_top_decile_scores
+        ),
+        "fit_time": np.mean(fit_times),
+        "fold_pr_auc": pr_auc_scores
+    }
+
+
+def load_temporal_features():
+    df = pd.read_parquet(
+        TEMPORAL_GOLD_PATH
+    )
+
+    return df
+
 def evaluate_model(
     model_name,
     model,
@@ -366,9 +396,9 @@ def evaluate_model(
     fit_times = []
 
     for train_index, validation_index in get_cv_splits(
-    cv,
-    X_train,
-    y_train
+        cv,
+        X_train,
+        y_train
     ):
         X_fold_train = X_train.iloc[train_index]
         X_fold_val = X_train.iloc[validation_index]
@@ -455,6 +485,18 @@ def evaluate_model(
         np.mean(fit_times)
     )
 
+    return {
+        "model": model_name,
+        "pr_auc": np.mean(pr_auc_scores),
+        "roc_auc": np.mean(roc_auc_scores),
+        "brier_score": np.mean(brier_scores),
+        "recall_top_10": np.mean(
+            recall_top_decile_scores
+        ),
+        "fit_time": np.mean(fit_times),
+        "fold_pr_auc": pr_auc_scores
+    }
+
 def load_temporal_features():
     df = pd.read_parquet(
         TEMPORAL_GOLD_PATH
@@ -520,6 +562,9 @@ def create_temporal_validation_setup(temporal_df):
     )
 
 if __name__ == "__main__":
+    # ---------------------------------------------------------
+    # 1. LOAD STANDARD GOLD DATASET
+    # ---------------------------------------------------------
     df = load_features()
 
     print("Rows:", len(df))
@@ -528,40 +573,47 @@ if __name__ == "__main__":
     X, y = prepare_model_data(df)
 
     preprocessor, numeric_features, categorical_features = (
-    build_preprocessor(X)
+        build_preprocessor(X)
     )
 
+    # ---------------------------------------------------------
+    # 2. RANDOM VALIDATION
+    #    Supplementary comparison only
+    # ---------------------------------------------------------
     X_train, X_test, y_train, y_test, cv = (
-    create_validation_setup(X, y)
+        create_validation_setup(X, y)
     )
 
     evaluate_dummy_baseline(
-    preprocessor,
-    X_train,
-    y_train,
-    cv
+        preprocessor,
+        X_train,
+        y_train,
+        cv
     )
 
     evaluate_business_baseline(
-    X_train,
-    y_train,
-    cv
+        X_train,
+        y_train,
+        cv
     )
 
     logistic_model = LogisticRegression(
-    max_iter=1000,
-    random_state=42
+        max_iter=1000,
+        random_state=42
     )
 
     evaluate_model(
-    "Logistic Regression",
-    logistic_model,
-    preprocessor,
-    X_train,
-    y_train,
-    cv
+        "Logistic Regression",
+        logistic_model,
+        preprocessor,
+        X_train,
+        y_train,
+        cv
     )
 
+    # ---------------------------------------------------------
+    # 3. LOAD TEMPORAL DATASET
+    # ---------------------------------------------------------
     temporal_df = load_temporal_features()
 
     (
@@ -579,16 +631,25 @@ if __name__ == "__main__":
         )
     )
 
-    temporal_preprocessor, _, _ = (
-    build_preprocessor(
-        X_temporal_train
+    X_temporal_test, y_temporal_test = (
+        prepare_model_data(
+            temporal_test_df
+        )
     )
+
+    temporal_preprocessor, _, _ = (
+        build_preprocessor(
+            X_temporal_train
+        )
     )
 
     print("\n==============================")
     print("TEMPORAL VALIDATION RESULTS")
     print("==============================")
 
+    # ---------------------------------------------------------
+    # 4. TEMPORAL BASELINES
+    # ---------------------------------------------------------
     evaluate_dummy_baseline(
         temporal_preprocessor,
         X_temporal_train,
@@ -602,12 +663,15 @@ if __name__ == "__main__":
         temporal_folds
     )
 
+    # ---------------------------------------------------------
+    # 5. MODEL 1 - LOGISTIC REGRESSION
+    # ---------------------------------------------------------
     temporal_logistic_model = LogisticRegression(
         max_iter=1000,
         random_state=42
     )
 
-    evaluate_model(
+    logistic_result = evaluate_model(
         "Logistic Regression - Temporal",
         temporal_logistic_model,
         temporal_preprocessor,
@@ -615,14 +679,171 @@ if __name__ == "__main__":
         y_temporal_train,
         temporal_folds
     )
-    
-    X_temporal_test, y_temporal_test = (
-        prepare_model_data(
-            temporal_test_df
+
+    # ---------------------------------------------------------
+    # 6. MODEL 2 - DECISION TREE
+    # ---------------------------------------------------------
+    decision_tree_model = DecisionTreeClassifier(
+        random_state=42
+    )
+
+    decision_tree_result = evaluate_model(
+        "Decision Tree - Temporal",
+        decision_tree_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    # ---------------------------------------------------------
+    # 7. MODEL 3 - RANDOM FOREST
+    # ---------------------------------------------------------
+    random_forest_model = RandomForestClassifier(
+        n_estimators=200,
+        random_state=42,
+        n_jobs=-1
+    )
+
+    random_forest_result = evaluate_model(
+        "Random Forest - Temporal",
+        random_forest_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    # ---------------------------------------------------------
+    # 8. MODEL 4 - EXTRA TREES
+    # ---------------------------------------------------------
+    extra_trees_model = ExtraTreesClassifier(
+        n_estimators=200,
+        random_state=42,
+        n_jobs=-1
+    )
+
+    extra_trees_result = evaluate_model(
+        "Extra Trees - Temporal",
+        extra_trees_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    # ---------------------------------------------------------
+    # 9. MODEL 5 - GRADIENT BOOSTING
+    # ---------------------------------------------------------
+    gradient_boosting_model = GradientBoostingClassifier(
+        random_state=42
+    )
+
+    gradient_boosting_result = evaluate_model(
+        "Gradient Boosting - Temporal",
+        gradient_boosting_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    # ---------------------------------------------------------
+    # 10. MODEL 6 - HIST GRADIENT BOOSTING
+    # ---------------------------------------------------------
+    hist_gradient_boosting_model = (
+        HistGradientBoostingClassifier(
+            random_state=42
         )
     )
 
-    print("\nTEMPORAL MODEL DATA")
+    hist_gradient_boosting_result = evaluate_model(
+        "Hist Gradient Boosting - Temporal",
+        hist_gradient_boosting_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    # ---------------------------------------------------------
+    # 11. MODEL 7 - KNN
+    # ---------------------------------------------------------
+    knn_model = KNeighborsClassifier(
+        n_neighbors=15
+    )
+
+    knn_result = evaluate_model(
+        "KNN - Temporal",
+        knn_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    # ---------------------------------------------------------
+    # 12. MODEL 8 - ADABOOST
+    # ---------------------------------------------------------
+    adaboost_model = AdaBoostClassifier(
+        n_estimators=100,
+        random_state=42
+    )
+
+    adaboost_result = evaluate_model(
+        "AdaBoost - Temporal",
+        adaboost_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    model_results = [
+    logistic_result,
+    decision_tree_result,
+    random_forest_result,
+    extra_trees_result,
+    gradient_boosting_result,
+    hist_gradient_boosting_result,
+    knn_result,
+    adaboost_result
+    ]
+
+    comparison_df = pd.DataFrame(model_results)
+
+    comparison_df = comparison_df[
+        [
+            "model",
+            "pr_auc",
+            "roc_auc",
+            "brier_score",
+            "recall_top_10",
+            "fit_time"
+        ]
+    ]
+
+    comparison_df = comparison_df.sort_values(
+        by="pr_auc",
+        ascending=False
+    )
+
+    print("\n==============================")
+    print("MODEL COMPARISON")
+    print("==============================")
+
+    print(
+        comparison_df.to_string(
+            index=False
+        )
+    )
+    
+    # ---------------------------------------------------------
+    # 13. TEMPORAL DATASET INFORMATION
+    # ---------------------------------------------------------
+    print("\n==============================")
+    print("TEMPORAL MODEL DATA")
+    print("==============================")
 
     print(
         "Development rows:",
@@ -649,6 +870,9 @@ if __name__ == "__main__":
         X_temporal_train.shape[1]
     )
 
+    # ---------------------------------------------------------
+    # 14. STANDARD DATASET INFORMATION
+    # ---------------------------------------------------------
     print("\nTraining rows:")
     print(len(X_train))
 
@@ -689,5 +913,3 @@ if __name__ == "__main__":
 
     print("\nMissing values:")
     print(X.isna().sum())
-
-    
