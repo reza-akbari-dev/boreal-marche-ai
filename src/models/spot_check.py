@@ -18,9 +18,17 @@ from sklearn.metrics import (
 )
 from sklearn.linear_model import LogisticRegression
 from sklearn.base import clone
+from pathlib import Path
 
 GOLD_PATH = Path(
     "data/gold/customer_features.parquet"
+)
+GOLD_PATH = Path(
+    "data/gold/customer_features.parquet"
+)
+
+TEMPORAL_GOLD_PATH = Path(
+    "data/gold/customer_features_temporal.parquet"
 )
 
 
@@ -30,27 +38,24 @@ def load_features():
 
 
 def prepare_model_data(df):
-    # Target
     y = df["target"].copy()
 
-    # Columns that should not be model inputs
     columns_to_remove = [
         "Customer ID",
         "target",
         "last_purchase",
         "first_purchase",
-
-        # Duplicate information
+        "cutoff_date",
         "avg_order_items",
         "avg_order_value_basket"
     ]
 
     X = df.drop(
-        columns=columns_to_remove
+        columns=columns_to_remove,
+        errors="ignore"
     ).copy()
 
     return X, y
-
 def build_preprocessor(X):
     categorical_features = [
         "main_country",
@@ -153,6 +158,12 @@ def recall_at_top_decile(y_true, scores):
 
     return positives_in_top / total_positives
 
+def get_cv_splits(cv, X, y):
+    if hasattr(cv, "split"):
+        return cv.split(X, y)
+
+    return cv
+
 def evaluate_dummy_baseline(
     preprocessor,
     X_train,
@@ -165,15 +176,16 @@ def evaluate_dummy_baseline(
     recall_top_decile_scores = []
     fit_times = []
 
-    for train_index, val_index in cv.split(
-        X_train,
-        y_train
-    ):
+    for train_index, validation_index in get_cv_splits(
+    cv,
+    X_train,
+    y_train
+):
         X_fold_train = X_train.iloc[train_index]
-        X_fold_val = X_train.iloc[val_index]
+        X_fold_val = X_train.iloc[validation_index]
 
         y_fold_train = y_train.iloc[train_index]
-        y_fold_val = y_train.iloc[val_index]
+        y_fold_val = y_train.iloc[validation_index]
 
         dummy_pipeline = Pipeline(
             steps=[
@@ -267,12 +279,13 @@ def evaluate_business_baseline(
     recall_top_decile_scores = []
     fit_times = []
 
-    for train_index, val_index in cv.split(
-        X_train,
-        y_train
+    for train_index, validation_index in get_cv_splits(
+    cv,
+    X_train,
+    y_train
     ):
-        X_fold_val = X_train.iloc[val_index]
-        y_fold_val = y_train.iloc[val_index]
+        X_fold_val = X_train.iloc[validation_index]
+        y_fold_val = y_train.iloc[validation_index]
 
         start_time = time.time()
 
@@ -352,15 +365,16 @@ def evaluate_model(
     recall_top_decile_scores = []
     fit_times = []
 
-    for train_index, val_index in cv.split(
-        X_train,
-        y_train
+    for train_index, validation_index in get_cv_splits(
+    cv,
+    X_train,
+    y_train
     ):
         X_fold_train = X_train.iloc[train_index]
-        X_fold_val = X_train.iloc[val_index]
+        X_fold_val = X_train.iloc[validation_index]
 
         y_fold_train = y_train.iloc[train_index]
-        y_fold_val = y_train.iloc[val_index]
+        y_fold_val = y_train.iloc[validation_index]
 
         pipeline = Pipeline(
             steps=[
@@ -441,6 +455,70 @@ def evaluate_model(
         np.mean(fit_times)
     )
 
+def load_temporal_features():
+    df = pd.read_parquet(
+        TEMPORAL_GOLD_PATH
+    )
+
+    return df
+
+def create_temporal_validation_setup(temporal_df):
+    cutoff_dates = sorted(
+        temporal_df["cutoff_date"].unique()
+    )
+
+    final_test_cutoff = cutoff_dates[-1]
+
+    development_df = temporal_df[
+        temporal_df["cutoff_date"] < final_test_cutoff
+    ].copy()
+
+    test_df = temporal_df[
+        temporal_df["cutoff_date"] == final_test_cutoff
+    ].copy()
+
+    development_df.reset_index(
+        drop=True,
+        inplace=True
+    )
+
+    test_df.reset_index(
+        drop=True,
+        inplace=True
+    )
+
+    development_cutoffs = sorted(
+        development_df["cutoff_date"].unique()
+    )
+
+    temporal_folds = []
+
+    for validation_cutoff in development_cutoffs[1:]:
+
+        train_index = development_df.index[
+            development_df["cutoff_date"]
+            < validation_cutoff
+        ].to_numpy()
+
+        validation_index = development_df.index[
+            development_df["cutoff_date"]
+            == validation_cutoff
+        ].to_numpy()
+
+        temporal_folds.append(
+            (
+                train_index,
+                validation_index
+            )
+        )
+
+    return (
+        development_df,
+        test_df,
+        temporal_folds,
+        final_test_cutoff
+    )
+
 if __name__ == "__main__":
     df = load_features()
 
@@ -484,6 +562,93 @@ if __name__ == "__main__":
     cv
     )
 
+    temporal_df = load_temporal_features()
+
+    (
+        temporal_train_df,
+        temporal_test_df,
+        temporal_folds,
+        final_test_cutoff
+    ) = create_temporal_validation_setup(
+        temporal_df
+    )
+
+    X_temporal_train, y_temporal_train = (
+        prepare_model_data(
+            temporal_train_df
+        )
+    )
+
+    temporal_preprocessor, _, _ = (
+    build_preprocessor(
+        X_temporal_train
+    )
+    )
+
+    print("\n==============================")
+    print("TEMPORAL VALIDATION RESULTS")
+    print("==============================")
+
+    evaluate_dummy_baseline(
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    evaluate_business_baseline(
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+
+    temporal_logistic_model = LogisticRegression(
+        max_iter=1000,
+        random_state=42
+    )
+
+    evaluate_model(
+        "Logistic Regression - Temporal",
+        temporal_logistic_model,
+        temporal_preprocessor,
+        X_temporal_train,
+        y_temporal_train,
+        temporal_folds
+    )
+    
+    X_temporal_test, y_temporal_test = (
+        prepare_model_data(
+            temporal_test_df
+        )
+    )
+
+    print("\nTEMPORAL MODEL DATA")
+
+    print(
+        "Development rows:",
+        len(X_temporal_train)
+    )
+
+    print(
+        "Protected test rows:",
+        len(X_temporal_test)
+    )
+
+    print(
+        "Temporal validation folds:",
+        len(temporal_folds)
+    )
+
+    print(
+        "Protected test cutoff:",
+        final_test_cutoff
+    )
+
+    print(
+        "Model features:",
+        X_temporal_train.shape[1]
+    )
+
     print("\nTraining rows:")
     print(len(X_train))
 
@@ -524,3 +689,5 @@ if __name__ == "__main__":
 
     print("\nMissing values:")
     print(X.isna().sum())
+
+    

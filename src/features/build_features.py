@@ -4,18 +4,31 @@ import pandas as pd
 
 SILVER_PATH = Path("data/silver/retail_clean.parquet")
 GOLD_PATH = Path("data/gold/customer_features.parquet")
+TEMPORAL_GOLD_PATH = Path("data/gold/customer_features_temporal.parquet")
 
+## We use a layered data architecture. The Silver layer contains cleaned transaction-level data, 
+# and the Gold layer contains the final customer-level features that are ready for machine learning. 
+# I created the Silver layer during data cleaning, and the Gold layer during feature engineering. 
+# Silver stores the cleaned transactions, and Gold stores the final customer-level features used for modeling.
 
 def load_data():
     df = pd.read_parquet(SILVER_PATH)
     return df
 
 
-def create_time_windows(df):
+def create_time_windows(df, cutoff_date=None):
     last_date = df["InvoiceDate"].max()
 
-    # We need 90 days after the cutoff for the target
-    cutoff_date = last_date - pd.Timedelta(days=90)
+    if cutoff_date is None:
+        cutoff_date = last_date - pd.Timedelta(days=90)
+
+    label_end_date = cutoff_date + pd.Timedelta(days=90)
+
+    # Do not go beyond the available dataset
+    label_end_date = min(
+        label_end_date,
+        last_date
+    )
 
     observation_df = df[
         df["InvoiceDate"] <= cutoff_date
@@ -23,10 +36,12 @@ def create_time_windows(df):
 
     label_df = df[
         (df["InvoiceDate"] > cutoff_date)
-        & (df["InvoiceDate"] <= last_date)
+        & (df["InvoiceDate"] <= label_end_date)
     ].copy()
 
     print("\nCutoff date:", cutoff_date)
+    print("Label end date:", label_end_date)
+
     print("Observation rows:", len(observation_df))
     print("Label rows:", len(label_df))
 
@@ -44,7 +59,11 @@ def create_time_windows(df):
         label_df["InvoiceDate"].max()
     )
 
-    return observation_df, label_df, cutoff_date
+    return (
+        observation_df,
+        label_df,
+        cutoff_date
+    )
 
 # Create the first customer-level features from observation data
 def build_customer_features(observation_df, cutoff_date):
@@ -139,7 +158,7 @@ def build_cadence_features(observation_df, cutoff_date):
 
     return cadence.reset_index()
 
-def build_behavior_features(observation_df, cutoff_date):
+def build_behavior_features(observation_df, cutoff_date):# it uses data before cutoff to create Featurs
     df = observation_df.copy()
 
     df["day_of_week"] = df["InvoiceDate"].dt.dayofweek
@@ -241,7 +260,8 @@ def build_behavior_features(observation_df, cutoff_date):
 
     return behavior_features
 
-def create_target(customer_features, label_df):
+# It creates the target using customers who have made at least one purchase in the most recent 90 days.
+def create_target(customer_features, label_df): 
     active_customers = (
         label_df["Customer ID"]
         .drop_duplicates()
@@ -399,6 +419,165 @@ def build_category_features(observation_df):
 
     return category_features
 
+def get_temporal_cutoffs():
+    cutoff_dates = [
+        pd.Timestamp("2010-06-01"),
+        pd.Timestamp("2010-09-01"),
+        pd.Timestamp("2010-12-01"),
+        pd.Timestamp("2011-03-01"),
+        pd.Timestamp("2011-06-01"),
+        pd.Timestamp("2011-09-10 12:50:00"),
+    ]
+
+    return cutoff_dates
+
+    return cutoff_dates
+
+def build_customer_snapshot(
+    df,
+    cutoff_date
+):
+    observation_df, label_df, cutoff_date = (
+        create_time_windows(
+            df,
+            cutoff_date
+        )
+    )
+
+    customer_features = build_customer_features(
+        observation_df,
+        cutoff_date
+    )
+
+    customer_features = create_target(
+        customer_features,
+        label_df
+    )
+
+    cadence_features = build_cadence_features(
+        observation_df,
+        cutoff_date
+    )
+
+    customer_features = customer_features.merge(
+        cadence_features,
+        on="Customer ID",
+        how="left"
+    )
+
+    customer_features["has_repeat_order"] = (
+        customer_features["frequency"] > 1
+    ).astype(int)
+
+    customer_features["has_multiple_intervals"] = (
+        customer_features["frequency"] > 2
+    ).astype(int)
+
+    behavior_features = build_behavior_features(
+        observation_df,
+        cutoff_date
+    )
+
+    customer_features = customer_features.merge(
+        behavior_features,
+        on="Customer ID",
+        how="left"
+    )
+
+    basket_features = build_basket_features(
+        observation_df
+    )
+
+    customer_features = customer_features.merge(
+        basket_features,
+        on="Customer ID",
+        how="left"
+    )
+
+    category_features = build_category_features(
+        observation_df
+    )
+
+    customer_features = customer_features.merge(
+        category_features,
+        on="Customer ID",
+        how="left"
+    )
+
+    # Important for temporal validation
+    customer_features["cutoff_date"] = (
+        cutoff_date
+    )
+
+    return customer_features
+
+def load_temporal_features():
+    df = pd.read_parquet(
+        TEMPORAL_GOLD_PATH
+    )
+    return df
+
+def create_temporal_validation_setup(temporal_df):
+    cutoff_dates = sorted(
+        temporal_df["cutoff_date"].unique()
+    )
+
+    # Keep the newest snapshot as the final protected test set
+    final_test_cutoff = cutoff_dates[-1]
+
+    development_df = temporal_df[
+        temporal_df["cutoff_date"] < final_test_cutoff
+    ].copy()
+
+    test_df = temporal_df[
+        temporal_df["cutoff_date"] == final_test_cutoff
+    ].copy()
+
+    development_df.reset_index(
+        drop=True,
+        inplace=True
+    )
+
+    test_df.reset_index(
+        drop=True,
+        inplace=True
+    )
+
+    development_cutoffs = sorted(
+        development_df["cutoff_date"].unique()
+    )
+
+    temporal_folds = []
+
+    # Expanding-window validation:
+    # train on all older snapshots
+    # validate on the next snapshot
+    for validation_cutoff in development_cutoffs[1:]:
+
+        train_index = development_df.index[
+            development_df["cutoff_date"]
+            < validation_cutoff
+        ].to_numpy()
+
+        validation_index = development_df.index[
+            development_df["cutoff_date"]
+            == validation_cutoff
+        ].to_numpy()
+
+        temporal_folds.append(
+            (
+                train_index,
+                validation_index
+            )
+        )
+
+    return (
+        development_df,
+        test_df,
+        temporal_folds,
+        final_test_cutoff
+    )
+
 if __name__ == "__main__":
     df = load_data()
 
@@ -481,6 +660,65 @@ if __name__ == "__main__":
         GOLD_PATH,
         index=False
     )
+    cutoff_dates = get_temporal_cutoffs()
+
+    temporal_snapshots = []
+
+    for cutoff_date in cutoff_dates:
+        print(
+            "\nBuilding snapshot:",
+            cutoff_date
+        )
+
+        snapshot = build_customer_snapshot(
+            df,
+            cutoff_date
+        )
+
+        temporal_snapshots.append(
+            snapshot
+        )
+
+
+    # IMPORTANT:
+    # Everything below this line must be OUTSIDE the for loop
+
+    temporal_features = pd.concat(
+        temporal_snapshots,
+        ignore_index=True
+    )
+
+    temporal_features.to_parquet(
+        TEMPORAL_GOLD_PATH,
+        index=False
+    )
+
+    print("\nTemporal feature table saved:")
+    print(TEMPORAL_GOLD_PATH)
+
+    print(
+        "Rows:",
+        len(temporal_features)
+    )
+
+    print(
+        "Columns:",
+        len(temporal_features.columns)
+    )
+
+    print("\nRows by cutoff:")
+    print(
+        temporal_features[
+            "cutoff_date"
+        ].value_counts().sort_index()
+    )
+
+    print("\nTarget by cutoff:")
+    print(
+        temporal_features.groupby(
+            "cutoff_date"
+        )["target"].value_counts()
+    )
 
     print("\nGold feature table saved:")
     print(GOLD_PATH)
@@ -496,3 +734,88 @@ if __name__ == "__main__":
 
     print("\nFinal columns:")
     print(customer_features.columns.tolist())
+
+    cutoff_dates = get_temporal_cutoffs()
+
+    print("\nTemporal cutoff dates:")
+
+    for date in cutoff_dates:
+        print(date)
+
+    temporal_df = load_temporal_features()
+
+    print("\nTemporal dataset:")
+    print("Rows:", len(temporal_df))
+    print("Columns:", len(temporal_df.columns))
+
+    print("\nAvailable cutoffs:")
+    print(
+        temporal_df["cutoff_date"]
+        .value_counts()
+        .sort_index()
+    )
+
+    (
+    temporal_train_df,
+    temporal_test_df,
+    temporal_folds,
+    final_test_cutoff
+) = create_temporal_validation_setup(
+    temporal_df
+)
+
+print("\nTemporal validation setup:")
+
+for fold_number, (
+    train_index,
+    validation_index
+) in enumerate(
+    temporal_folds,
+    start=1
+):
+    train_dates = (
+        temporal_train_df
+        .iloc[train_index]["cutoff_date"]
+        .unique()
+    )
+
+    validation_date = (
+        temporal_train_df
+        .iloc[validation_index]["cutoff_date"]
+        .iloc[0]
+    )
+
+    print(
+        f"\nFold {fold_number}"
+    )
+
+    print(
+        "Train cutoffs:",
+        train_dates
+    )
+
+    print(
+        "Validation cutoff:",
+        validation_date
+    )
+
+    print(
+        "Training rows:",
+        len(train_index)
+    )
+
+    print(
+        "Validation rows:",
+        len(validation_index)
+    )
+
+    print(
+        "\nProtected final test cutoff:",
+        final_test_cutoff
+    )
+
+    print(
+        "Protected test rows:",
+        len(temporal_test_df)
+    )
+
