@@ -29,6 +29,7 @@ from sklearn.ensemble import GradientBoostingClassifier
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.ensemble import AdaBoostClassifier
+import matplotlib.pyplot as plt
 
 GOLD_PATH = Path(
     "data/gold/customer_features.parquet"
@@ -837,7 +838,127 @@ if __name__ == "__main__":
             index=False
         )
     )
-    
+
+    # ---------------------------------------------------------
+    # FOLD-LEVEL PR-AUC RESULTS
+    # ---------------------------------------------------------
+    fold_rows = []
+
+    for result in model_results:
+        model_name = result["model"].replace(
+            " - Temporal",
+            ""
+        )
+
+        for fold_number, score in enumerate(
+            result["fold_pr_auc"],
+            start=1
+        ):
+            fold_rows.append(
+                {
+                    "model": model_name,
+                    "fold": fold_number,
+                    "pr_auc": score
+                }
+            )
+
+
+    # Create dataframe AFTER all models are collected
+    fold_scores_df = pd.DataFrame(
+        fold_rows
+    )
+
+    print("\n==============================")
+    print("FOLD-LEVEL PR-AUC")
+    print("==============================")
+
+    print(
+        fold_scores_df.to_string(
+            index=False
+        )
+    )
+
+
+    # ---------------------------------------------------------
+    # PR-AUC BOXPLOT
+    # ---------------------------------------------------------
+    models = fold_scores_df["model"].unique()
+
+    boxplot_data = [
+        fold_scores_df[
+            fold_scores_df["model"] == model
+        ]["pr_auc"].values
+        for model in models
+    ]
+
+    plt.figure(
+        figsize=(12, 6)
+    )
+
+    plt.boxplot(
+        boxplot_data,
+        tick_labels=models
+    )
+
+    plt.title(
+        "Temporal Validation PR-AUC by Model"
+    )
+
+    plt.ylabel(
+        "PR-AUC"
+    )
+
+    plt.xlabel(
+        "Model"
+    )
+
+    plt.xticks(
+        rotation=45,
+        ha="right"
+    )
+
+    plt.tight_layout()
+
+
+    # ---------------------------------------------------------
+    # SAVE REPORT FILES
+    # ---------------------------------------------------------
+    reports_path = Path(
+        "reports/models"
+    )
+
+    reports_path.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    plt.savefig(
+        reports_path / "temporal_pr_auc_boxplot.png",
+        dpi=150
+    )
+
+    plt.close()
+
+    comparison_df.to_csv(
+        reports_path / "temporal_model_comparison.csv",
+        index=False
+    )
+
+    fold_scores_df.to_csv(
+        reports_path / "temporal_fold_scores.csv",
+        index=False
+    )
+
+    print(
+        "\nBoxplot saved to:"
+    )
+
+    print(
+        reports_path
+        / "temporal_pr_auc_boxplot.png"
+    )
+
+
     # ---------------------------------------------------------
     # 13. TEMPORAL DATASET INFORMATION
     # ---------------------------------------------------------
