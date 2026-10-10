@@ -17,6 +17,13 @@ from spot_check import (
 from pathlib import Path
 import json
 
+from pathlib import Path
+import matplotlib.pyplot as plt
+
+from optuna.visualization.matplotlib import (
+    plot_optimization_history,
+    plot_param_importances,
+)
 
 def objective_gradient_boosting(
     trial,
@@ -453,4 +460,85 @@ print(
 print(
     "Logistic Regression tuned PR-AUC:",
     logistic_study.best_value
+)
+
+# ---------------------------------------------------------
+# 6. SAVE OPTUNA PLOTS
+# ---------------------------------------------------------
+output_dir = Path(
+    "reports/models/optuna"
+)
+
+output_dir.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
+# Gradient Boosting - optimization history
+plot_optimization_history(
+    gradient_study
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    output_dir
+    / "gradient_boosting_optimization_history.png",
+    dpi=150
+)
+
+plt.close()
+
+
+# Gradient Boosting - parameter importance
+plot_param_importances(
+    gradient_study
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    output_dir
+    / "gradient_boosting_param_importance.png",
+    dpi=150
+)
+
+plt.close()
+
+
+# Logistic Regression - optimization history
+plot_optimization_history(
+    logistic_study
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    output_dir
+    / "logistic_regression_optimization_history.png",
+    dpi=150
+)
+
+plt.close()
+
+
+# Logistic Regression - parameter importance
+plot_param_importances(
+    logistic_study
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    output_dir
+    / "logistic_regression_param_importance.png",
+    dpi=150
+)
+
+plt.close()
+
+
+print(
+    "\nOptuna plots saved to:",
+    output_dir
 )

@@ -1,0 +1,34 @@
+HEAD A LEAKAGE CHECK REPORT
+==================================================
+
+1. TARGET LEAKAGE CHECK
+PASS: target is not present in X.
+
+2. FORBIDDEN / NON-MODEL COLUMNS
+PASS: Customer ID is excluded from model features.
+PASS: target is excluded from model features.
+PASS: last_purchase is excluded from model features.
+PASS: first_purchase is excluded from model features.
+PASS: cutoff_date is excluded from model features.
+PASS: avg_order_items is excluded from model features.
+PASS: avg_order_value_basket is excluded from model features.
+
+3. TEMPORAL FOLD ORDER
+PASS: Fold 1 - latest train cutoff 2010-06-01 00:00:00 is earlier than validation cutoff 2010-09-01 00:00:00.
+PASS: Fold 2 - latest train cutoff 2010-09-01 00:00:00 is earlier than validation cutoff 2010-12-01 00:00:00.
+PASS: Fold 3 - latest train cutoff 2010-12-01 00:00:00 is earlier than validation cutoff 2011-03-01 00:00:00.
+PASS: Fold 4 - latest train cutoff 2011-03-01 00:00:00 is earlier than validation cutoff 2011-06-01 00:00:00.
+
+4. FINAL TEST PROTECTION
+PASS: final cutoff is excluded from development training and appears only in the protected test set.
+
+5. TARGET RATE CHECK
+Development positive target rate: 0.4005
+Protected test positive target rate: 0.4355
+
+6. PREPROCESSING LEAKAGE CONTROL
+PASS: preprocessing is placed inside the scikit-learn Pipeline and is fitted separately inside each temporal fold.
+
+7. OBSERVATION / LABEL WINDOW CONTROL
+PASS: feature snapshots are created using data up to each cutoff date, while the target is based on the following 90-day label window.
+PASS: historical label windows stop at cutoff + 90 days rather than using all future data.
