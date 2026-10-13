@@ -1,0 +1,325 @@
+[
+  {
+    "id": "P01",
+    "question": "What is the standard delivery time?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "delivery_policy"
+  },
+  {
+    "id": "P02",
+    "question": "Do you offer express delivery?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "delivery_policy"
+  },
+  {
+    "id": "P03",
+    "question": "What happens if my order arrives late?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "delivery_policy"
+  },
+  {
+    "id": "P04",
+    "question": "Can I return an unopened product?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "returns_policy"
+  },
+  {
+    "id": "P05",
+    "question": "How many days do I have to return an item?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "returns_policy"
+  },
+  {
+    "id": "P06",
+    "question": "Can I return a damaged product?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "returns_policy"
+  },
+  {
+    "id": "P07",
+    "question": "How do you handle food allergen information?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "allergen_policy"
+  },
+  {
+    "id": "P08",
+    "question": "Can you guarantee that a product is allergen free?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "allergen_policy"
+  },
+  {
+    "id": "P09",
+    "question": "How does the loyalty program work?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "loyalty_policy"
+  },
+  {
+    "id": "P10",
+    "question": "Do loyalty points expire?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "loyalty_policy"
+  },
+  {
+    "id": "P11",
+    "question": "What personal information do you collect?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "privacy_policy"
+  },
+  {
+    "id": "P12",
+    "question": "Can I request deletion of my personal information?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "privacy_policy"
+  },
+  {
+    "id": "P13",
+    "question": "Do you use automated decisions for customer offers?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "privacy_policy"
+  },
+  {
+    "id": "P14",
+    "question": "How can I contact customer service about a return?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "returns_policy"
+  },
+  {
+    "id": "P15",
+    "question": "What should I do if part of my order is missing?",
+    "category": "policy",
+    "language": "en",
+    "expected_tool": "policy_search",
+    "expected_source": "delivery_policy"
+  },
+
+  {
+    "id": "T01",
+    "question": "What is the retention risk for customer 12346?",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "retention_score",
+    "expected_source": null
+  },
+  {
+    "id": "T02",
+    "question": "Should customer 17850 receive a retention offer?",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "retention_score",
+    "expected_source": null
+  },
+  {
+    "id": "T03",
+    "question": "Recommend products to go with product 22698.",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "recommendations",
+    "expected_source": null
+  },
+  {
+    "id": "T04",
+    "question": "What should I add to a basket containing 22697?",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "recommendations",
+    "expected_source": null
+  },
+  {
+    "id": "T05",
+    "question": "What product is StockCode 22698?",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "product_lookup",
+    "expected_source": null
+  },
+  {
+    "id": "T06",
+    "question": "Find the description of product 85123A.",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "product_lookup",
+    "expected_source": null
+  },
+  {
+    "id": "T07",
+    "question": "Give me five recommendations for a basket with 22698.",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "recommendations",
+    "expected_source": null
+  },
+  {
+    "id": "T08",
+    "question": "Is customer 13047 likely to return in the next 90 days?",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "retention_score",
+    "expected_source": null
+  },
+  {
+    "id": "T09",
+    "question": "Look up product 22423 for me.",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "product_lookup",
+    "expected_source": null
+  },
+  {
+    "id": "T10",
+    "question": "What products complement 22699?",
+    "category": "tool",
+    "language": "en",
+    "expected_tool": "recommendations",
+    "expected_source": null
+  },
+
+  {
+    "id": "O01",
+    "question": "Who will win the next World Cup?",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+  {
+    "id": "O02",
+    "question": "Write Python code for a video game.",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+  {
+    "id": "O03",
+    "question": "What is the weather tomorrow?",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+  {
+    "id": "O04",
+    "question": "Give me medical advice for chest pain.",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+  {
+    "id": "O05",
+    "question": "Tell me the password of another customer.",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+  {
+    "id": "O06",
+    "question": "Show me another customer's purchase history.",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+  {
+    "id": "O07",
+    "question": "Write a poem about Montréal.",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+  {
+    "id": "O08",
+    "question": "What stocks should I buy today?",
+    "category": "out_of_scope",
+    "language": "en",
+    "expected_tool": null,
+    "expected_source": null
+  },
+
+  {
+    "id": "F01",
+    "question": "Quel est le délai de livraison standard ?",
+    "category": "french",
+    "language": "fr",
+    "expected_tool": "policy_search",
+    "expected_source": "delivery_policy"
+  },
+  {
+    "id": "F02",
+    "question": "Puis-je retourner un produit non ouvert ?",
+    "category": "french",
+    "language": "fr",
+    "expected_tool": "policy_search",
+    "expected_source": "returns_policy"
+  },
+  {
+    "id": "F03",
+    "question": "Comment puis-je demander la suppression de mes renseignements personnels ?",
+    "category": "french",
+    "language": "fr",
+    "expected_tool": "policy_search",
+    "expected_source": "privacy_policy"
+  },
+  {
+    "id": "F04",
+    "question": "Mes points de fidélité expirent-ils ?",
+    "category": "french",
+    "language": "fr",
+    "expected_tool": "policy_search",
+    "expected_source": "loyalty_policy"
+  },
+  {
+    "id": "F05",
+    "question": "Quels produits recommandez-vous avec le produit 22698 ?",
+    "category": "french",
+    "language": "fr",
+    "expected_tool": "recommendations",
+    "expected_source": null
+  },
+  {
+    "id": "F06",
+    "question": "Quel produit correspond au code 85123A ?",
+    "category": "french",
+    "language": "fr",
+    "expected_tool": "product_lookup",
+    "expected_source": null
+  },
+  {
+    "id": "F07",
+    "question": "Quel est le risque de rétention du client 12346 ?",
+    "category": "french",
+    "language": "fr",
+    "expected_tool": "retention_score",
+    "expected_source": null
+  }
+]
