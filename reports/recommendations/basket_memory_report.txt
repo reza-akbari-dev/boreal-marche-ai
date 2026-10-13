@@ -1,0 +1,31 @@
+HEAD B - BASKET MATRIX MEMORY REPORT
+=====================================
+
+Source rows:
+802,661
+
+Invoices:
+36,604
+
+Products:
+4,623
+
+Non-zero cells:
+766,108
+
+Matrix density:
+0.452728%
+
+Estimated dense matrix size:
+161.38 MB
+
+Actual sparse CSR size:
+3.79 MB
+
+Memory saving from sparse representation:
+97.65%
+
+Design decision:
+A sparse CSR matrix is used because retail basket
+data contains mostly zeros. Materializing the same
+matrix as a dense array would waste memory.

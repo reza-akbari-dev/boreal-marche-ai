@@ -1,0 +1,1555 @@
+[
+    {
+        "antecedent_codes": [
+            "22698"
+        ],
+        "consequent_codes": [
+            "22697"
+        ],
+        "antecedent_products": [
+            "PINK REGENCY TEACUP AND SAUCER"
+        ],
+        "consequent_products": [
+            "GREEN REGENCY TEACUP AND SAUCER"
+        ],
+        "support": 0.017347830838159765,
+        "confidence": 0.8410596026490066,
+        "lift": 32.54349439256262
+    },
+    {
+        "antecedent_codes": [
+            "22697"
+        ],
+        "consequent_codes": [
+            "22698"
+        ],
+        "antecedent_products": [
+            "GREEN REGENCY TEACUP AND SAUCER"
+        ],
+        "consequent_products": [
+            "PINK REGENCY TEACUP AND SAUCER"
+        ],
+        "support": 0.017347830838159765,
+        "confidence": 0.671247357293869,
+        "lift": 32.54349439256262
+    },
+    {
+        "antecedent_codes": [
+            "82580"
+        ],
+        "consequent_codes": [
+            "82581"
+        ],
+        "antecedent_products": [
+            "BATHROOM METAL SIGN"
+        ],
+        "consequent_products": [
+            "TOILET METAL SIGN"
+        ],
+        "support": 0.01513495792809529,
+        "confidence": 0.5976267529665588,
+        "lift": 30.048804485697687
+    },
+    {
+        "antecedent_codes": [
+            "82581"
+        ],
+        "consequent_codes": [
+            "82580"
+        ],
+        "antecedent_products": [
+            "TOILET METAL SIGN"
+        ],
+        "consequent_products": [
+            "BATHROOM METAL SIGN"
+        ],
+        "support": 0.01513495792809529,
+        "confidence": 0.7609890109890108,
+        "lift": 30.048804485697683
+    },
+    {
+        "antecedent_codes": [
+            "22698"
+        ],
+        "consequent_codes": [
+            "22699"
+        ],
+        "antecedent_products": [
+            "PINK REGENCY TEACUP AND SAUCER"
+        ],
+        "consequent_products": [
+            "ROSES REGENCY TEACUP AND SAUCER"
+        ],
+        "support": 0.016528248278876626,
+        "confidence": 0.8013245033112583,
+        "lift": 27.41278702729467
+    },
+    {
+        "antecedent_codes": [
+            "22699"
+        ],
+        "consequent_codes": [
+            "22698"
+        ],
+        "antecedent_products": [
+            "ROSES REGENCY TEACUP AND SAUCER"
+        ],
+        "consequent_products": [
+            "PINK REGENCY TEACUP AND SAUCER"
+        ],
+        "support": 0.016528248278876626,
+        "confidence": 0.5654205607476636,
+        "lift": 27.41278702729467
+    },
+    {
+        "antecedent_codes": [
+            "22699"
+        ],
+        "consequent_codes": [
+            "22697"
+        ],
+        "antecedent_products": [
+            "ROSES REGENCY TEACUP AND SAUCER"
+        ],
+        "consequent_products": [
+            "GREEN REGENCY TEACUP AND SAUCER"
+        ],
+        "support": 0.020598841656649547,
+        "confidence": 0.7046728971962617,
+        "lift": 27.266222757898483
+    },
+    {
+        "antecedent_codes": [
+            "22697"
+        ],
+        "consequent_codes": [
+            "22699"
+        ],
+        "antecedent_products": [
+            "GREEN REGENCY TEACUP AND SAUCER"
+        ],
+        "consequent_products": [
+            "ROSES REGENCY TEACUP AND SAUCER"
+        ],
+        "support": 0.020598841656649547,
+        "confidence": 0.7970401691331924,
+        "lift": 27.26622275789848
+    },
+    {
+        "antecedent_codes": [
+            "84997C"
+        ],
+        "consequent_codes": [
+            "84997D"
+        ],
+        "antecedent_products": [
+            "BLUE 3 PIECE MINI DOTS CUTLERY SET"
+        ],
+        "consequent_products": [
+            "PINK 3 PIECE MINI DOTS CUTLERY SET"
+        ],
+        "support": 0.016883400721232653,
+        "confidence": 0.6998867497168743,
+        "lift": 25.825256639754503
+    },
+    {
+        "antecedent_codes": [
+            "84997D"
+        ],
+        "consequent_codes": [
+            "84997C"
+        ],
+        "antecedent_products": [
+            "PINK 3 PIECE MINI DOTS CUTLERY SET"
+        ],
+        "consequent_products": [
+            "BLUE 3 PIECE MINI DOTS CUTLERY SET"
+        ],
+        "support": 0.016883400721232653,
+        "confidence": 0.622983870967742,
+        "lift": 25.825256639754503
+    },
+    {
+        "antecedent_codes": [
+            "22630"
+        ],
+        "consequent_codes": [
+            "22629"
+        ],
+        "antecedent_products": [
+            "DOLLY GIRL LUNCH BOX"
+        ],
+        "consequent_products": [
+            "SPACEBOY LUNCH BOX"
+        ],
+        "support": 0.018358649327942303,
+        "confidence": 0.6733466933867737,
+        "lift": 22.24474942665114
+    },
+    {
+        "antecedent_codes": [
+            "22629"
+        ],
+        "consequent_codes": [
+            "22630"
+        ],
+        "antecedent_products": [
+            "SPACEBOY LUNCH BOX"
+        ],
+        "consequent_products": [
+            "DOLLY GIRL LUNCH BOX"
+        ],
+        "support": 0.018358649327942303,
+        "confidence": 0.6064981949458484,
+        "lift": 22.24474942665114
+    },
+    {
+        "antecedent_codes": [
+            "22726"
+        ],
+        "consequent_codes": [
+            "22727"
+        ],
+        "antecedent_products": [
+            "ALARM CLOCK BAKELIKE GREEN"
+        ],
+        "consequent_products": [
+            "ALARM CLOCK BAKELIKE RED"
+        ],
+        "support": 0.01917823188722544,
+        "confidence": 0.6743515850144092,
+        "lift": 21.57689284778622
+    },
+    {
+        "antecedent_codes": [
+            "22727"
+        ],
+        "consequent_codes": [
+            "22726"
+        ],
+        "antecedent_products": [
+            "ALARM CLOCK BAKELIKE RED"
+        ],
+        "consequent_products": [
+            "ALARM CLOCK BAKELIKE GREEN"
+        ],
+        "support": 0.01917823188722544,
+        "confidence": 0.6136363636363636,
+        "lift": 21.57689284778622
+    },
+    {
+        "antecedent_codes": [
+            "82483"
+        ],
+        "consequent_codes": [
+            "82486"
+        ],
+        "antecedent_products": [
+            "WOOD 2 DRAWER CABINET WHITE FINISH"
+        ],
+        "consequent_products": [
+            "WOOD S/3 CABINET ANT WHITE FINISH"
+        ],
+        "support": 0.016446290022948312,
+        "confidence": 0.5716999050332384,
+        "lift": 17.614901787741296
+    },
+    {
+        "antecedent_codes": [
+            "82486"
+        ],
+        "consequent_codes": [
+            "82483"
+        ],
+        "antecedent_products": [
+            "WOOD S/3 CABINET ANT WHITE FINISH"
+        ],
+        "consequent_products": [
+            "WOOD 2 DRAWER CABINET WHITE FINISH"
+        ],
+        "support": 0.016446290022948312,
+        "confidence": 0.5067340067340067,
+        "lift": 17.614901787741292
+    },
+    {
+        "antecedent_codes": [
+            "20971"
+        ],
+        "consequent_codes": [
+            "20972"
+        ],
+        "antecedent_products": [
+            "PINK BLUE FELT CRAFT TRINKET BOX"
+        ],
+        "consequent_products": [
+            "PINK CREAM FELT CRAFT TRINKET BOX"
+        ],
+        "support": 0.01557206862637963,
+        "confidence": 0.5682951146560319,
+        "lift": 16.994995405939047
+    },
+    {
+        "antecedent_codes": [
+            "20972"
+        ],
+        "consequent_codes": [
+            "20971"
+        ],
+        "antecedent_products": [
+            "PINK CREAM FELT CRAFT TRINKET BOX"
+        ],
+        "consequent_products": [
+            "PINK BLUE FELT CRAFT TRINKET BOX"
+        ],
+        "support": 0.01557206862637963,
+        "confidence": 0.46568627450980393,
+        "lift": 16.994995405939047
+    },
+    {
+        "antecedent_codes": [
+            "22551"
+        ],
+        "consequent_codes": [
+            "22554"
+        ],
+        "antecedent_products": [
+            "PLASTERS IN TIN SPACEBOY"
+        ],
+        "consequent_products": [
+            "PLASTERS IN TIN WOODLAND ANIMALS"
+        ],
+        "support": 0.015162277346738062,
+        "confidence": 0.4801038062283737,
+        "lift": 16.01979920071412
+    },
+    {
+        "antecedent_codes": [
+            "22554"
+        ],
+        "consequent_codes": [
+            "22551"
+        ],
+        "antecedent_products": [
+            "PLASTERS IN TIN WOODLAND ANIMALS"
+        ],
+        "consequent_products": [
+            "PLASTERS IN TIN SPACEBOY"
+        ],
+        "support": 0.015162277346738062,
+        "confidence": 0.5059252506836828,
+        "lift": 16.019799200714118
+    },
+    {
+        "antecedent_codes": [
+            "22356"
+        ],
+        "consequent_codes": [
+            "20724"
+        ],
+        "antecedent_products": [
+            "CHARLOTTE BAG , PINK/WHITE SPOTS"
+        ],
+        "consequent_products": [
+            "RED SPOTTY CHARLOTTE BAG"
+        ],
+        "support": 0.01920555130586821,
+        "confidence": 0.6344765342960289,
+        "lift": 15.5347017132922
+    },
+    {
+        "antecedent_codes": [
+            "20724"
+        ],
+        "consequent_codes": [
+            "22356"
+        ],
+        "antecedent_products": [
+            "RED SPOTTY CHARLOTTE BAG"
+        ],
+        "consequent_products": [
+            "CHARLOTTE BAG , PINK/WHITE SPOTS"
+        ],
+        "support": 0.01920555130586821,
+        "confidence": 0.4702341137123745,
+        "lift": 15.534701713292199
+    },
+    {
+        "antecedent_codes": [
+            "21929"
+        ],
+        "consequent_codes": [
+            "21928"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG PINK VINTAGE PAISLEY"
+        ],
+        "consequent_products": [
+            "JUMBO BAG SCANDINAVIAN PAISLEY"
+        ],
+        "support": 0.01595454048737843,
+        "confidence": 0.47557003257329,
+        "lift": 14.85304221187091
+    },
+    {
+        "antecedent_codes": [
+            "21928"
+        ],
+        "consequent_codes": [
+            "21929"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG SCANDINAVIAN PAISLEY"
+        ],
+        "consequent_products": [
+            "JUMBO BAG PINK VINTAGE PAISLEY"
+        ],
+        "support": 0.01595454048737843,
+        "confidence": 0.49829351535836175,
+        "lift": 14.853042211870909
+    },
+    {
+        "antecedent_codes": [
+            "20723"
+        ],
+        "consequent_codes": [
+            "20724"
+        ],
+        "antecedent_products": [
+            "STRAWBERRY CHARLOTTE BAG"
+        ],
+        "consequent_products": [
+            "RED SPOTTY CHARLOTTE BAG"
+        ],
+        "support": 0.01622773467380614,
+        "confidence": 0.6012145748987854,
+        "lift": 14.720306554913137
+    },
+    {
+        "antecedent_codes": [
+            "21231"
+        ],
+        "consequent_codes": [
+            "21232"
+        ],
+        "antecedent_products": [
+            "SWEETHEART CERAMIC TRINKET BOX"
+        ],
+        "consequent_products": [
+            "STRAWBERRY CERAMIC TRINKET BOX"
+        ],
+        "support": 0.023412741776854987,
+        "confidence": 0.7318531169940222,
+        "lift": 14.151479923111035
+    },
+    {
+        "antecedent_codes": [
+            "21232"
+        ],
+        "consequent_codes": [
+            "21231"
+        ],
+        "antecedent_products": [
+            "STRAWBERRY CERAMIC TRINKET BOX"
+        ],
+        "consequent_products": [
+            "SWEETHEART CERAMIC TRINKET BOX"
+        ],
+        "support": 0.023412741776854987,
+        "confidence": 0.4527205493924987,
+        "lift": 14.151479923111035
+    },
+    {
+        "antecedent_codes": [
+            "21791"
+        ],
+        "consequent_codes": [
+            "21790"
+        ],
+        "antecedent_products": [
+            "VINTAGE HEADS AND TAILS CARD GAME"
+        ],
+        "consequent_products": [
+            "VINTAGE SNAP CARDS"
+        ],
+        "support": 0.015681346300950715,
+        "confidence": 0.5466666666666666,
+        "lift": 13.520396396396396
+    },
+    {
+        "antecedent_codes": [
+            "20719"
+        ],
+        "consequent_codes": [
+            "20724"
+        ],
+        "antecedent_products": [
+            "WOODLAND CHARLOTTE BAG"
+        ],
+        "consequent_products": [
+            "RED SPOTTY CHARLOTTE BAG"
+        ],
+        "support": 0.015517429789094088,
+        "confidence": 0.5348399246704332,
+        "lift": 13.095170971663233
+    },
+    {
+        "antecedent_codes": [
+            "21175"
+        ],
+        "consequent_codes": [
+            "21166"
+        ],
+        "antecedent_products": [
+            "GIN + TONIC DIET METAL SIGN"
+        ],
+        "consequent_products": [
+            "COOK WITH WINE METAL SIGN"
+        ],
+        "support": 0.01622773467380614,
+        "confidence": 0.4177215189873418,
+        "lift": 12.481859984500131
+    },
+    {
+        "antecedent_codes": [
+            "21166"
+        ],
+        "consequent_codes": [
+            "21175"
+        ],
+        "antecedent_products": [
+            "COOK WITH WINE METAL SIGN"
+        ],
+        "consequent_products": [
+            "GIN + TONIC DIET METAL SIGN"
+        ],
+        "support": 0.01622773467380614,
+        "confidence": 0.48489795918367345,
+        "lift": 12.481859984500128
+    },
+    {
+        "antecedent_codes": [
+            "82482"
+        ],
+        "consequent_codes": [
+            "82494L"
+        ],
+        "antecedent_products": [
+            "WOODEN PICTURE FRAME WHITE FINISH"
+        ],
+        "consequent_products": [
+            "WOODEN FRAME ANTIQUE WHITE"
+        ],
+        "support": 0.027128182712271885,
+        "confidence": 0.5989143546441497,
+        "lift": 12.36472703744752
+    },
+    {
+        "antecedent_codes": [
+            "82494L"
+        ],
+        "consequent_codes": [
+            "82482"
+        ],
+        "antecedent_products": [
+            "WOODEN FRAME ANTIQUE WHITE"
+        ],
+        "consequent_products": [
+            "WOODEN PICTURE FRAME WHITE FINISH"
+        ],
+        "support": 0.027128182712271885,
+        "confidence": 0.5600676818950932,
+        "lift": 12.36472703744752
+    },
+    {
+        "antecedent_codes": [
+            "22355"
+        ],
+        "consequent_codes": [
+            "20724"
+        ],
+        "antecedent_products": [
+            "CHARLOTTE BAG , SUKI DESIGN"
+        ],
+        "consequent_products": [
+            "RED SPOTTY CHARLOTTE BAG"
+        ],
+        "support": 0.01620041525516337,
+        "confidence": 0.4979009235936189,
+        "lift": 12.190746091786506
+    },
+    {
+        "antecedent_codes": [
+            "22114"
+        ],
+        "consequent_codes": [
+            "22112"
+        ],
+        "antecedent_products": [
+            "HOT WATER BOTTLE TEA AND SYMPATHY"
+        ],
+        "consequent_products": [
+            "CHOCOLATE HOT WATER BOTTLE"
+        ],
+        "support": 0.016938039558518195,
+        "confidence": 0.4776579352850539,
+        "lift": 12.083062241308994
+    },
+    {
+        "antecedent_codes": [
+            "22112"
+        ],
+        "consequent_codes": [
+            "22114"
+        ],
+        "antecedent_products": [
+            "CHOCOLATE HOT WATER BOTTLE"
+        ],
+        "consequent_products": [
+            "HOT WATER BOTTLE TEA AND SYMPATHY"
+        ],
+        "support": 0.016938039558518195,
+        "confidence": 0.4284727021423635,
+        "lift": 12.083062241308994
+    },
+    {
+        "antecedent_codes": [
+            "22910"
+        ],
+        "consequent_codes": [
+            "22086"
+        ],
+        "antecedent_products": [
+            "PAPER CHAIN KIT VINTAGE CHRISTMAS"
+        ],
+        "consequent_products": [
+            "PAPER CHAIN KIT 50'S CHRISTMAS"
+        ],
+        "support": 0.0185498852584417,
+        "confidence": 0.5506893755068938,
+        "lift": 11.920422176850584
+    },
+    {
+        "antecedent_codes": [
+            "22086"
+        ],
+        "consequent_codes": [
+            "22910"
+        ],
+        "antecedent_products": [
+            "PAPER CHAIN KIT 50'S CHRISTMAS"
+        ],
+        "consequent_products": [
+            "PAPER CHAIN KIT VINTAGE CHRISTMAS"
+        ],
+        "support": 0.0185498852584417,
+        "confidence": 0.4015375517445299,
+        "lift": 11.920422176850584
+    },
+    {
+        "antecedent_codes": [
+            "20727",
+            "20725"
+        ],
+        "consequent_codes": [
+            "22384"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG BLACK SKULL.",
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "consequent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "support": 0.015189596765380833,
+        "confidence": 0.5510406342913776,
+        "lift": 10.932407250732567
+    },
+    {
+        "antecedent_codes": [
+            "21755"
+        ],
+        "consequent_codes": [
+            "21754"
+        ],
+        "antecedent_products": [
+            "LOVE BUILDING BLOCK WORD"
+        ],
+        "consequent_products": [
+            "HOME BUILDING BLOCK WORD"
+        ],
+        "support": 0.02147306305321823,
+        "confidence": 0.5292929292929293,
+        "lift": 10.581233415531614
+    },
+    {
+        "antecedent_codes": [
+            "21754"
+        ],
+        "consequent_codes": [
+            "21755"
+        ],
+        "antecedent_products": [
+            "HOME BUILDING BLOCK WORD"
+        ],
+        "consequent_products": [
+            "LOVE BUILDING BLOCK WORD"
+        ],
+        "support": 0.02147306305321823,
+        "confidence": 0.4292736209721464,
+        "lift": 10.581233415531614
+    },
+    {
+        "antecedent_codes": [
+            "21975"
+        ],
+        "consequent_codes": [
+            "84991"
+        ],
+        "antecedent_products": [
+            "PACK OF 60 DINOSAUR CAKE CASES"
+        ],
+        "consequent_products": [
+            "60 TEATIME FAIRY CAKE CASES"
+        ],
+        "support": 0.015735985138236257,
+        "confidence": 0.5083848190644306,
+        "lift": 10.543296270274457
+    },
+    {
+        "antecedent_codes": [
+            "22470"
+        ],
+        "consequent_codes": [
+            "22469"
+        ],
+        "antecedent_products": [
+            "HEART OF WICKER LARGE"
+        ],
+        "consequent_products": [
+            "HEART OF WICKER SMALL"
+        ],
+        "support": 0.023740574800568244,
+        "confidence": 0.4985656913367757,
+        "lift": 10.258290368572984
+    },
+    {
+        "antecedent_codes": [
+            "22469"
+        ],
+        "consequent_codes": [
+            "22470"
+        ],
+        "antecedent_products": [
+            "HEART OF WICKER SMALL"
+        ],
+        "consequent_products": [
+            "HEART OF WICKER LARGE"
+        ],
+        "support": 0.023740574800568244,
+        "confidence": 0.4884766722878021,
+        "lift": 10.258290368572982
+    },
+    {
+        "antecedent_codes": [
+            "84992"
+        ],
+        "consequent_codes": [
+            "84991"
+        ],
+        "antecedent_products": [
+            "72 SWEETHEART FAIRY CAKE CASES"
+        ],
+        "consequent_products": [
+            "60 TEATIME FAIRY CAKE CASES"
+        ],
+        "support": 0.015599388045022401,
+        "confidence": 0.48554421768707484,
+        "lift": 10.06960937349444
+    },
+    {
+        "antecedent_codes": [
+            "20725",
+            "22384"
+        ],
+        "consequent_codes": [
+            "20727"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG RED SPOTTY",
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "consequent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "support": 0.015189596765380833,
+        "confidence": 0.5440313111545988,
+        "lift": 9.97181878492886
+    },
+    {
+        "antecedent_codes": [
+            "21977"
+        ],
+        "consequent_codes": [
+            "84991"
+        ],
+        "antecedent_products": [
+            "PACK OF 60 PINK PAISLEY CAKE CASES"
+        ],
+        "consequent_products": [
+            "60 TEATIME FAIRY CAKE CASES"
+        ],
+        "support": 0.020107092121079664,
+        "confidence": 0.4664131812420786,
+        "lift": 9.672854439764897
+    },
+    {
+        "antecedent_codes": [
+            "84991"
+        ],
+        "consequent_codes": [
+            "21977"
+        ],
+        "antecedent_products": [
+            "60 TEATIME FAIRY CAKE CASES"
+        ],
+        "consequent_products": [
+            "PACK OF 60 PINK PAISLEY CAKE CASES"
+        ],
+        "support": 0.020107092121079664,
+        "confidence": 0.4169971671388102,
+        "lift": 9.672854439764897
+    },
+    {
+        "antecedent_codes": [
+            "20727",
+            "22384"
+        ],
+        "consequent_codes": [
+            "20725"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG BLACK SKULL.",
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "consequent_products": [
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "support": 0.015189596765380833,
+        "confidence": 0.6619047619047619,
+        "lift": 9.394479218597093
+    },
+    {
+        "antecedent_codes": [
+            "20726"
+        ],
+        "consequent_codes": [
+            "20728"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG WOODLAND"
+        ],
+        "consequent_products": [
+            "LUNCH BAG CARS BLUE"
+        ],
+        "support": 0.018877718282154957,
+        "confidence": 0.43596214511041015,
+        "lift": 8.88033297697354
+    },
+    {
+        "antecedent_codes": [
+            "20726"
+        ],
+        "consequent_codes": [
+            "22382"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG WOODLAND"
+        ],
+        "consequent_products": [
+            "LUNCHBAG SPACEBOY DESIGN"
+        ],
+        "support": 0.02005245328379412,
+        "confidence": 0.4630914826498423,
+        "lift": 8.8332468113157
+    },
+    {
+        "antecedent_codes": [
+            "20728"
+        ],
+        "consequent_codes": [
+            "22384"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG CARS BLUE"
+        ],
+        "consequent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "support": 0.021800896076931482,
+        "confidence": 0.4440734557595993,
+        "lift": 8.81022481009451
+    },
+    {
+        "antecedent_codes": [
+            "22384"
+        ],
+        "consequent_codes": [
+            "20728"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "consequent_products": [
+            "LUNCH BAG CARS BLUE"
+        ],
+        "support": 0.021800896076931482,
+        "confidence": 0.432520325203252,
+        "lift": 8.81022481009451
+    },
+    {
+        "antecedent_codes": [
+            "85099F"
+        ],
+        "consequent_codes": [
+            "22386"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG STRAWBERRY"
+        ],
+        "consequent_products": [
+            "JUMBO BAG PINK WITH WHITE SPOTS"
+        ],
+        "support": 0.01748442793137362,
+        "confidence": 0.4227212681638045,
+        "lift": 8.756813412488908
+    },
+    {
+        "antecedent_codes": [
+            "22382"
+        ],
+        "consequent_codes": [
+            "22383"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SPACEBOY DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "support": 0.024833351546279095,
+        "confidence": 0.47368421052631576,
+        "lift": 8.652064292467696
+    },
+    {
+        "antecedent_codes": [
+            "22383"
+        ],
+        "consequent_codes": [
+            "22382"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCHBAG SPACEBOY DESIGN"
+        ],
+        "support": 0.024833351546279095,
+        "confidence": 0.4535928143712575,
+        "lift": 8.652064292467696
+    },
+    {
+        "antecedent_codes": [
+            "22384"
+        ],
+        "consequent_codes": [
+            "20727"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "consequent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "support": 0.022948311659927875,
+        "confidence": 0.45528455284552843,
+        "lift": 8.345135589563206
+    },
+    {
+        "antecedent_codes": [
+            "20727"
+        ],
+        "consequent_codes": [
+            "22384"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "consequent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "support": 0.022948311659927875,
+        "confidence": 0.42063094641962945,
+        "lift": 8.345135589563206
+    },
+    {
+        "antecedent_codes": [
+            "22383"
+        ],
+        "consequent_codes": [
+            "20728"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCH BAG CARS BLUE"
+        ],
+        "support": 0.022319965031144137,
+        "confidence": 0.40768463073852296,
+        "lift": 8.304334014219751
+    },
+    {
+        "antecedent_codes": [
+            "20728"
+        ],
+        "consequent_codes": [
+            "22383"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG CARS BLUE"
+        ],
+        "consequent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "support": 0.022319965031144137,
+        "confidence": 0.45464663327768495,
+        "lift": 8.30433401421975
+    },
+    {
+        "antecedent_codes": [
+            "22384"
+        ],
+        "consequent_codes": [
+            "22383"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "consequent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "support": 0.02215604851928751,
+        "confidence": 0.43956639566395667,
+        "lift": 8.028886400640454
+    },
+    {
+        "antecedent_codes": [
+            "22383"
+        ],
+        "consequent_codes": [
+            "22384"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "support": 0.02215604851928751,
+        "confidence": 0.40469061876247503,
+        "lift": 8.028886400640452
+    },
+    {
+        "antecedent_codes": [
+            "20726"
+        ],
+        "consequent_codes": [
+            "22384"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG WOODLAND"
+        ],
+        "consequent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "support": 0.017347830838159765,
+        "confidence": 0.40063091482649843,
+        "lift": 7.948343634855907
+    },
+    {
+        "antecedent_codes": [
+            "21975"
+        ],
+        "consequent_codes": [
+            "21212"
+        ],
+        "antecedent_products": [
+            "PACK OF 60 DINOSAUR CAKE CASES"
+        ],
+        "consequent_products": [
+            "PACK OF 72 RETRO SPOT CAKE CASES"
+        ],
+        "support": 0.016856081302589882,
+        "confidence": 0.5445719329214475,
+        "lift": 7.9479709061629435
+    },
+    {
+        "antecedent_codes": [
+            "20726"
+        ],
+        "consequent_codes": [
+            "22383"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG WOODLAND"
+        ],
+        "consequent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "support": 0.018686482351655556,
+        "confidence": 0.43154574132492113,
+        "lift": 7.882385386954797
+    },
+    {
+        "antecedent_codes": [
+            "22384"
+        ],
+        "consequent_codes": [
+            "20725"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "consequent_products": [
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "support": 0.02792044585291225,
+        "confidence": 0.5539295392953929,
+        "lift": 7.861976291728795
+    },
+    {
+        "antecedent_codes": [
+            "21977"
+        ],
+        "consequent_codes": [
+            "21212"
+        ],
+        "antecedent_products": [
+            "PACK OF 60 PINK PAISLEY CAKE CASES"
+        ],
+        "consequent_products": [
+            "PACK OF 72 RETRO SPOT CAKE CASES"
+        ],
+        "support": 0.02322150584635559,
+        "confidence": 0.5386565272496832,
+        "lift": 7.861636173623366
+    },
+    {
+        "antecedent_codes": [
+            "22384"
+        ],
+        "consequent_codes": [
+            "22382"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG PINK RETROSPOT"
+        ],
+        "consequent_products": [
+            "LUNCHBAG SPACEBOY DESIGN"
+        ],
+        "support": 0.02070811933122063,
+        "confidence": 0.41084010840108404,
+        "lift": 7.836577033826618
+    },
+    {
+        "antecedent_codes": [
+            "20727"
+        ],
+        "consequent_codes": [
+            "22383"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "consequent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "support": 0.023084908753141734,
+        "confidence": 0.4231347020530796,
+        "lift": 7.72875380935675
+    },
+    {
+        "antecedent_codes": [
+            "22383"
+        ],
+        "consequent_codes": [
+            "20727"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "support": 0.023084908753141734,
+        "confidence": 0.4216566866267465,
+        "lift": 7.728753809356749
+    },
+    {
+        "antecedent_codes": [
+            "20726"
+        ],
+        "consequent_codes": [
+            "20727"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG WOODLAND"
+        ],
+        "consequent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "support": 0.018222052234728444,
+        "confidence": 0.420820189274448,
+        "lift": 7.713421235954879
+    },
+    {
+        "antecedent_codes": [
+            "20726"
+        ],
+        "consequent_codes": [
+            "20725"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG WOODLAND"
+        ],
+        "consequent_products": [
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "support": 0.023385422358212216,
+        "confidence": 0.5400630914826499,
+        "lift": 7.665168437623465
+    },
+    {
+        "antecedent_codes": [
+            "21213"
+        ],
+        "consequent_codes": [
+            "21212"
+        ],
+        "antecedent_products": [
+            "PACK OF 72 SKULL CAKE CASES"
+        ],
+        "consequent_products": [
+            "PACK OF 72 RETRO SPOT CAKE CASES"
+        ],
+        "support": 0.01641897060430554,
+        "confidence": 0.5198961937716263,
+        "lift": 7.587831051362285
+    },
+    {
+        "antecedent_codes": [
+            "20728"
+        ],
+        "consequent_codes": [
+            "20727"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG CARS BLUE"
+        ],
+        "consequent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "support": 0.02024368921429352,
+        "confidence": 0.4123539232053422,
+        "lift": 7.558238860795366
+    },
+    {
+        "antecedent_codes": [
+            "84991"
+        ],
+        "consequent_codes": [
+            "21212"
+        ],
+        "antecedent_products": [
+            "60 TEATIME FAIRY CAKE CASES"
+        ],
+        "consequent_products": [
+            "PACK OF 72 RETRO SPOT CAKE CASES"
+        ],
+        "support": 0.02494262922085018,
+        "confidence": 0.5172804532577904,
+        "lift": 7.549654589732121
+    },
+    {
+        "antecedent_codes": [
+            "22382"
+        ],
+        "consequent_codes": [
+            "20727"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SPACEBOY DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "support": 0.021500382471861,
+        "confidence": 0.41010943199583116,
+        "lift": 7.517098472095846
+    },
+    {
+        "antecedent_codes": [
+            "84992"
+        ],
+        "consequent_codes": [
+            "21212"
+        ],
+        "antecedent_products": [
+            "72 SWEETHEART FAIRY CAKE CASES"
+        ],
+        "consequent_products": [
+            "PACK OF 72 RETRO SPOT CAKE CASES"
+        ],
+        "support": 0.015899901650092887,
+        "confidence": 0.49489795918367346,
+        "lift": 7.222984409074635
+    },
+    {
+        "antecedent_codes": [
+            "20727"
+        ],
+        "consequent_codes": [
+            "20725"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG BLACK SKULL."
+        ],
+        "consequent_products": [
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "support": 0.027565293410556222,
+        "confidence": 0.5052578868302454,
+        "lift": 7.171174753599963
+    },
+    {
+        "antecedent_codes": [
+            "20728"
+        ],
+        "consequent_codes": [
+            "20725"
+        ],
+        "antecedent_products": [
+            "LUNCH BAG CARS BLUE"
+        ],
+        "consequent_products": [
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "support": 0.02466943503442247,
+        "confidence": 0.5025041736227045,
+        "lift": 7.132091031905962
+    },
+    {
+        "antecedent_codes": [
+            "85099F"
+        ],
+        "consequent_codes": [
+            "85099B"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG STRAWBERRY"
+        ],
+        "consequent_products": [
+            "JUMBO BAG RED WHITE SPOTTY"
+        ],
+        "support": 0.02600808654791826,
+        "confidence": 0.6287978863936592,
+        "lift": 7.060281544034816
+    },
+    {
+        "antecedent_codes": [
+            "22383"
+        ],
+        "consequent_codes": [
+            "20725"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SUKI DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "support": 0.026663752595344772,
+        "confidence": 0.4870259481037924,
+        "lift": 6.912407058701519
+    },
+    {
+        "antecedent_codes": [
+            "22386"
+        ],
+        "consequent_codes": [
+            "85099B"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG PINK WITH WHITE SPOTS"
+        ],
+        "consequent_products": [
+            "JUMBO BAG RED WHITE SPOTTY"
+        ],
+        "support": 0.029067861435908643,
+        "confidence": 0.6021505376344086,
+        "lift": 6.761079226861931
+    },
+    {
+        "antecedent_codes": [
+            "22382"
+        ],
+        "consequent_codes": [
+            "20725"
+        ],
+        "antecedent_products": [
+            "LUNCHBAG SPACEBOY DESIGN"
+        ],
+        "consequent_products": [
+            "LUNCH BAG RED SPOTTY"
+        ],
+        "support": 0.024205004917495356,
+        "confidence": 0.46169880145909326,
+        "lift": 6.552936381779236
+    },
+    {
+        "antecedent_codes": [
+            "85099C"
+        ],
+        "consequent_codes": [
+            "85099B"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG BAROQUE BLACK WHITE"
+        ],
+        "consequent_products": [
+            "JUMBO BAG RED WHITE SPOTTY"
+        ],
+        "support": 0.021964812588788112,
+        "confidence": 0.5548654244306419,
+        "lift": 6.230151532472152
+    },
+    {
+        "antecedent_codes": [
+            "21928"
+        ],
+        "consequent_codes": [
+            "85099B"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG SCANDINAVIAN PAISLEY"
+        ],
+        "consequent_products": [
+            "JUMBO BAG RED WHITE SPOTTY"
+        ],
+        "support": 0.01767566386187302,
+        "confidence": 0.5520477815699659,
+        "lift": 6.198514416130991
+    },
+    {
+        "antecedent_codes": [
+            "22699"
+        ],
+        "consequent_codes": [
+            "22423"
+        ],
+        "antecedent_products": [
+            "ROSES REGENCY TEACUP AND SAUCER"
+        ],
+        "consequent_products": [
+            "REGENCY CAKESTAND 3 TIER"
+        ],
+        "support": 0.016063818161949513,
+        "confidence": 0.5495327102803739,
+        "lift": 6.064243390745494
+    },
+    {
+        "antecedent_codes": [
+            "21931"
+        ],
+        "consequent_codes": [
+            "85099B"
+        ],
+        "antecedent_products": [
+            "JUMBO STORAGE BAG SUKI"
+        ],
+        "consequent_products": [
+            "JUMBO BAG RED WHITE SPOTTY"
+        ],
+        "support": 0.02494262922085018,
+        "confidence": 0.5326721120186698,
+        "lift": 5.980960119120058
+    },
+    {
+        "antecedent_codes": [
+            "21929"
+        ],
+        "consequent_codes": [
+            "85099B"
+        ],
+        "antecedent_products": [
+            "JUMBO BAG PINK VINTAGE PAISLEY"
+        ],
+        "consequent_products": [
+            "JUMBO BAG RED WHITE SPOTTY"
+        ],
+        "support": 0.017812260955086874,
+        "confidence": 0.5309446254071661,
+        "lift": 5.96156351791531
+    },
+    {
+        "antecedent_codes": [
+            "22411"
+        ],
+        "consequent_codes": [
+            "85099B"
+        ],
+        "antecedent_products": [
+            "JUMBO SHOPPER VINTAGE RED PAISLEY"
+        ],
+        "consequent_products": [
+            "JUMBO BAG RED WHITE SPOTTY"
+        ],
+        "support": 0.021855534914217024,
+        "confidence": 0.47619047619047616,
+        "lift": 5.346771837569383
+    },
+    {
+        "antecedent_codes": [
+            "21733"
+        ],
+        "consequent_codes": [
+            "85123A"
+        ],
+        "antecedent_products": [
+            "RED HANGING HEART T-LIGHT HOLDER"
+        ],
+        "consequent_products": [
+            "WHITE HANGING HEART T-LIGHT HOLDER"
+        ],
+        "support": 0.031553928532400834,
+        "confidence": 0.7081545064377683,
+        "lift": 5.295462217292762
+    },
+    {
+        "antecedent_codes": [
+            "82482"
+        ],
+        "consequent_codes": [
+            "85123A"
+        ],
+        "antecedent_products": [
+            "WOODEN PICTURE FRAME WHITE FINISH"
+        ],
+        "consequent_products": [
+            "WHITE HANGING HEART T-LIGHT HOLDER"
+        ],
+        "support": 0.01814009397880013,
+        "confidence": 0.40048250904704463,
+        "lift": 2.994741932820842
+    }
+]
