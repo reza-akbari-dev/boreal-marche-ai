@@ -2,3 +2,12 @@ pandas
 openpyxl
 pyarrow
 scikit-learn
+joblib
+sentence-transformers
+pydantic
+httpx
+fastapi
+uvicorn
+openai
+ollama
+pytest

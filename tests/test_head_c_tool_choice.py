@@ -12,7 +12,6 @@ sys.path.insert(
     str(ASSISTANT_PATH)
 )
 
-
 from rule_provider import RuleProvider
 
 
@@ -44,12 +43,12 @@ def test_head_c_tool_choice_accuracy():
 
     for item in tool_questions:
 
-        response = provider.answer(
+        actual_tool = provider.choose_tool(
             item["question"]
         )
 
         if (
-            response.tool_used
+            actual_tool
             == item["expected_tool"]
         ):
             correct += 1
@@ -57,6 +56,11 @@ def test_head_c_tool_choice_accuracy():
     accuracy = (
         correct
         / len(tool_questions)
+    )
+
+    print(
+        f"Tool-choice accuracy: "
+        f"{accuracy:.2%}"
     )
 
     assert accuracy >= 0.90, (
