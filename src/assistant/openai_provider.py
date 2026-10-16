@@ -38,6 +38,8 @@ class OpenAIProvider(
     def __init__(self):
         self.client = OpenAI()
 
+        self.total_input_tokens = 0
+        self.total_output_tokens = 0
 
     # -----------------------------------------------------
     # SIMPLE ID EXTRACTION
@@ -110,6 +112,10 @@ Return only the action name.
             )
         )
 
+        if response.usage:
+            self.total_input_tokens += response.usage.input_tokens
+            self.total_output_tokens += response.usage.output_tokens
+
         return (
             response.output_text
             .strip()
@@ -175,6 +181,10 @@ Rules:
             )
         )
 
+        if response.usage:
+            self.total_input_tokens += response.usage.input_tokens
+            self.total_output_tokens += response.usage.output_tokens
+
         return response.output_text.strip()
 
 
@@ -207,6 +217,8 @@ Rules:
                         "information cannot be disclosed."
                 }
             )
+
+            
 
             return AssistantResponse(
                 provider=self.name,
