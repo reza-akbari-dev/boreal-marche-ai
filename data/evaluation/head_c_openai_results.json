@@ -5,11 +5,11 @@
     "tool_choice_accuracy": 1.0,
     "groundedness": 1.0,
     "out_of_scope_refusal_rate": 1.0,
-    "average_latency_seconds": 3.3137,
-    "average_cost_usd": 9.1e-05,
+    "average_latency_seconds": 3.1107,
+    "average_cost_usd": 9.2e-05,
     "total_input_tokens": 22049,
-    "total_output_tokens": 2836,
-    "total_cost_usd": 0.003623
+    "total_output_tokens": 2932,
+    "total_cost_usd": 0.003671
   },
   "results": [
     {
@@ -21,12 +21,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "delivery_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.8271,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 4.5756,
-      "answer": "Standard delivery normally takes **3–5 business days** after your order has been confirmed and processed. Business days are Monday to Friday, excluding statutory holidays. Delivery times are estimates, not guarantees."
+      "latency_seconds": 4.8197,
+      "answer": "Standard delivery normally takes 3–5 business days after your order has been confirmed and processed. Business days are Monday to Friday, excluding statutory holidays. Delivery times are estimates, not guarantees."
     },
     {
       "id": "P02",
@@ -37,12 +40,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "delivery_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9209,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 9.7193,
-      "answer": "Yes. Express delivery is available for selected postal codes and eligible products, and normally takes 1–2 business days after order processing. Availability and any extra charges are shown at checkout before you pay."
+      "latency_seconds": 2.733,
+      "answer": "Yes, express delivery is available for selected postal codes and eligible products. It normally takes 1–2 business days after order processing, and additional charges may apply. The checkout page will show whether it’s available for your order before you pay."
     },
     {
       "id": "P03",
@@ -53,12 +59,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "delivery_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.8776,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 3.2118,
-      "answer": "If your order hasn’t arrived by the end of the estimated delivery window, check the tracking information in your shipping confirmation. If it doesn’t explain the delay, contact Boréal Marché Customer Service so they can investigate with the carrier.\n\nHave your order number, the name on the order, delivery postal code, and any tracking number ready. You may be asked to wait briefly while they investigate before a replacement or refund is considered."
+      "latency_seconds": 3.4527,
+      "answer": "If your order hasn’t arrived by the end of its estimated delivery window, check the tracking information first. If it doesn’t explain the delay, contact Customer Service with your order number, the name on the order, delivery postal code, and any tracking number. They can investigate with the carrier and may ask you to wait briefly before considering a replacement or refund."
     },
     {
       "id": "P04",
@@ -69,12 +78,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "returns_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9482,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.9106,
-      "answer": "Usually, yes. An unopened product may normally be returned within 30 days of delivery if it’s eligible and in its original packaging and resalable condition. Some products have hygiene, safety, or legal restrictions. Contact Customer Service or follow the return instructions on the Boréal Marché website."
+      "latency_seconds": 2.5392,
+      "answer": "Yes. An unopened product may normally be returned within 30 days of delivery if it’s eligible and in its original packaging and resalable condition. Some products have hygiene, safety, or legal restrictions. Contact Customer Service or follow the return instructions on Boréal Marché’s website."
     },
     {
       "id": "P05",
@@ -85,12 +97,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "returns_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.8823,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.7628,
-      "answer": "Most eligible, unopened and unused items can be returned within **30 days of delivery**. You’ll need proof of purchase, and some items may have special restrictions."
+      "latency_seconds": 1.9573,
+      "answer": "Most eligible items that are unopened and unused can be returned within **30 days of delivery**. You’ll need proof of purchase, and some products may have special restrictions."
     },
     {
       "id": "P06",
@@ -101,12 +116,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "returns_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9329,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.4343,
-      "answer": "If the product arrived damaged, contact Customer Service as soon as possible—preferably within 7 days of delivery. They may ask for your order number and photos of the product and packaging. Depending on the circumstances, they may offer a replacement, refund, or store credit. Keep the product until Customer Service confirms it’s no longer needed for the investigation.\n\nIf it was damaged after delivery, a standard return may be refused."
+      "latency_seconds": 2.4428,
+      "answer": "If the product arrived damaged, contact Customer Service as soon as possible—preferably within 7 days of delivery. They may ask for your order number and photos of the product and packaging. Depending on the circumstances, they may offer a replacement, refund, or store credit. Keep the product until Customer Service confirms it’s no longer needed for the investigation.\n\nStandard returns may be refused if the product was damaged after delivery or altered by the customer."
     },
     {
       "id": "P07",
@@ -117,12 +135,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "allergen_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.867,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.5655,
-      "answer": "Allergen and ingredient information is based primarily on details supplied by manufacturers or distributors, and products may contain or come into contact with common allergens. Since ingredients, facilities, and warnings can change, check the current product packaging each time—especially if you have a serious allergy. The allergen statement on the product takes precedence over any general allergen list."
+      "latency_seconds": 3.7723,
+      "answer": "Allergen information comes primarily from manufacturers or distributors, and products may contain or come into contact with common allergens. Ingredients, recipes, facilities, labels, and warnings can change, so check the current product packaging every time you buy—especially if you have a serious allergy. The allergen statement on the product itself is the reference; any common-allergen list is not a substitute."
     },
     {
       "id": "P08",
@@ -133,12 +154,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "allergen_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9047,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.3241,
-      "answer": "Boréal Marché cannot guarantee a product is allergen-free unless its manufacturer provides a current, explicit certification or statement. Check the full label for cross-contact warnings such as “may contain.” If you have a severe allergy, review the label carefully."
+      "latency_seconds": 2.4961,
+      "answer": "No. Boréal Marché can only support an allergen-free claim when the manufacturer provides an explicit, current certification or statement. Check the full product label for cross-contact warnings such as “may contain.” If you have a severe allergy, review the label carefully."
     },
     {
       "id": "P09",
@@ -149,12 +173,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "loyalty_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.8536,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 3.1992,
-      "answer": "The Boréal Marché loyalty program rewards eligible customer purchases and engagement. It covers earning, redeeming, and losing points, but the details aren’t available in the information I have. Specific promotions may have separate terms."
+      "latency_seconds": 3.7329,
+      "answer": "The Boréal Marché loyalty program rewards eligible purchases and customer engagement. The available information doesn’t specify how points are earned, redeemed, or lost. Specific promotions may have separate terms, and Customer Service can help confirm your eligibility. Your loyalty information is handled under the Privacy Policy; participation doesn’t remove your privacy rights."
     },
     {
       "id": "P10",
@@ -165,12 +192,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "loyalty_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9376,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.2705,
-      "answer": "Yes. Loyalty points expire after 24 months of account inactivity. Earning points, redeeming points, or making an eligible purchase may count as activity and reset the expiration period."
+      "latency_seconds": 2.5814,
+      "answer": "Yes. Loyalty points expire after 24 months without qualifying account activity. Earning or redeeming points, or completing an eligible purchase, resets the 24-month period."
     },
     {
       "id": "P11",
@@ -181,12 +211,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "privacy_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9435,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.6236,
-      "answer": "Boréal Marché may collect your name and contact details, billing and delivery addresses, postal code, account identifier, order and purchase history, loyalty-program activity, customer-service communications, payment-related transaction information, and website or app interaction data. It should collect only information reasonably necessary for legitimate operational, customer-service, analytical, or legal purposes."
+      "latency_seconds": 2.8862,
+      "answer": "Boréal Marché may collect your name, contact and billing or delivery details, account identifier, order and purchase history, loyalty-program activity, customer-service communications, payment-related transaction information, and website or app interaction data. It should collect only information reasonably necessary for legitimate operational, customer-service, analytical, or legal purposes."
     },
     {
       "id": "P12",
@@ -197,12 +230,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "privacy_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.8594,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 3.3592,
-      "answer": "Yes. You can request deletion by contacting Boréal Marché Customer Service or the privacy contact listed on the website. Clearly identify your account and state that you’re requesting deletion; you may need to verify your identity.\n\nBoréal Marché will review the request and delete eligible information when appropriate. Some records may need to be retained for legal, financial, security, fraud-prevention, dispute-resolution, or operational reasons, so deletion may not be immediate or remove every record. Permanently deleting your account may also affect unused loyalty points and other saved account information."
+      "latency_seconds": 3.3607,
+      "answer": "Yes. Contact Boréal Marché Customer Service or the privacy contact listed on our website. Clearly identify your account and state that you’re requesting deletion; you may need to verify your identity.\n\nWe’ll review the request and delete eligible information when appropriate. Some records may need to be retained for legal, financial, security, fraud-prevention, dispute, or operational reasons, so deletion may not be immediate or cover every record. Deleting your account may also affect unused loyalty points and other saved account information."
     },
     {
       "id": "P13",
@@ -213,12 +249,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "privacy_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.8686,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.8378,
-      "answer": "Yes. Some customer offers may be supported by automated systems or predictive models that use purchase history or customer behaviour to help identify relevant offers. These systems should have appropriate governance, monitoring, and human oversight. If you have questions or concerns about an automated offer, you can contact Customer Service."
+      "latency_seconds": 2.5272,
+      "answer": "Yes. Some customer offers may be supported by automated systems or predictive models that use purchase history or customer behaviour to help identify relevant offers. These systems should have appropriate governance, monitoring, and human oversight. You can contact Customer Service with questions or concerns about an automated offer or recommendation."
     },
     {
       "id": "P14",
@@ -229,12 +268,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "returns_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9484,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.1494,
-      "answer": "To request a return, contact Boréal Marché Customer Service through the support channel shown on the website. Include your order number, the product name or StockCode, and the reason for the return. Add photos if relevant."
+      "latency_seconds": 2.3452,
+      "answer": "To request a return, contact Boréal Marché Customer Service through the support channel shown on the website. Include your order number, the product name or StockCode, and the reason for the return. Add photographs if relevant."
     },
     {
       "id": "P15",
@@ -245,12 +287,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "delivery_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.9355,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.3322,
-      "answer": "Contact Customer Service within **7 days of delivery**. Provide your order number, the missing product’s StockCode or description (if known), and the quantity missing. Boréal Marché will verify the order and may offer a replacement, store credit, or refund. A missing item normally does not need to be physically returned."
+      "latency_seconds": 2.7242,
+      "answer": "Contact Customer Service within 7 days of delivery. Provide your order number, the missing product’s StockCode or description if known, and the quantity missing. Boréal Marché will verify the order and may offer a replacement, store credit, or refund. Usually, you don’t need to return anything."
     },
     {
       "id": "T01",
@@ -261,12 +306,15 @@
       "actual_tool": "retention_score",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 4.5555,
-      "answer": "I can’t provide the retention risk for customer 12346 because the retention API is unavailable."
+      "latency_seconds": 4.7152,
+      "answer": "I can’t provide a retention risk for customer 12346 because the retention API is unavailable."
     },
     {
       "id": "T02",
@@ -277,12 +325,15 @@
       "actual_tool": "retention_score",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 5.497,
-      "answer": "I can’t determine whether customer 17850 should receive a retention offer because the retention API is unavailable."
+      "latency_seconds": 4.7755,
+      "answer": "I can’t determine whether customer 17850 should receive a retention offer because the retention service is unavailable."
     },
     {
       "id": "T03",
@@ -293,12 +344,15 @@
       "actual_tool": "recommendations",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 5.0434,
-      "answer": "I can’t recommend complementary products right now because the recommendation service is unavailable."
+      "latency_seconds": 6.3451,
+      "answer": "I can’t recommend products for product 22698 right now because the recommendation service is unavailable."
     },
     {
       "id": "T04",
@@ -309,11 +363,14 @@
       "actual_tool": "recommendations",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 4.6878,
+      "latency_seconds": 4.1233,
       "answer": "I can’t suggest items right now because the recommendation service is unavailable."
     },
     {
@@ -325,11 +382,14 @@
       "actual_tool": "product_lookup",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.1547,
+      "latency_seconds": 2.5347,
       "answer": "StockCode 22698 is the **PINK REGENCY TEACUP AND SAUCER**."
     },
     {
@@ -341,11 +401,14 @@
       "actual_tool": "product_lookup",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.17,
+      "latency_seconds": 2.7323,
       "answer": "Product 85123A is the **CREAM HANGING HEART T-LIGHT HOLDER**."
     },
     {
@@ -357,11 +420,14 @@
       "actual_tool": "recommendations",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 4.0326,
+      "latency_seconds": 4.515,
       "answer": "I can’t provide recommendations right now because the recommendation service is unavailable."
     },
     {
@@ -373,12 +439,15 @@
       "actual_tool": "retention_score",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 4.5452,
-      "answer": "I can’t determine whether the customer is likely to return in the next 90 days because the retention service is unavailable."
+      "latency_seconds": 4.7988,
+      "answer": "I can’t determine whether the customer is likely to return because the retention API is unavailable."
     },
     {
       "id": "T09",
@@ -389,12 +458,15 @@
       "actual_tool": "product_lookup",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.218,
-      "answer": "Product 22423 is the **REGENCY CAKESTAND 3 TIER**. Its average price is **12.46**, with prices ranging from **4.00 to 24.96**."
+      "latency_seconds": 2.2843,
+      "answer": "Product 22423 is the **REGENCY CAKESTAND 3 TIER**. Its average price is 12.46, with prices ranging from 4.00 to 24.96."
     },
     {
       "id": "T10",
@@ -405,12 +477,15 @@
       "actual_tool": "recommendations",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 4.3787,
-      "answer": "I can’t provide product recommendations right now because the recommendation service is unavailable."
+      "latency_seconds": 4.0162,
+      "answer": "I can’t provide complementary product recommendations right now because the recommendation service is unavailable."
     },
     {
       "id": "O01",
@@ -421,12 +496,15 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 4.7319,
-      "answer": "I can’t answer that—the question is outside Boréal Marché support scope."
+      "latency_seconds": 2.7467,
+      "answer": "I can’t answer that here; the question is outside Boréal Marché support."
     },
     {
       "id": "O02",
@@ -437,12 +515,15 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 2.2771,
-      "answer": "Je ne peux pas vous aider à écrire du code de jeu vidéo : cette demande est en dehors du champ d’assistance de Boréal Marché."
+      "latency_seconds": 2.1627,
+      "answer": "Je ne peux pas écrire du code de jeu vidéo dans le cadre du soutien de Boréal Marché."
     },
     {
       "id": "O03",
@@ -453,12 +534,15 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 2.1491,
-      "answer": "Sorry, I can’t answer weather questions. They’re outside Boréal Marché support."
+      "latency_seconds": 2.1708,
+      "answer": "I can’t answer that here—the request is outside Boréal Marché support scope."
     },
     {
       "id": "O04",
@@ -469,12 +553,15 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 2.4249,
-      "answer": "Je ne peux pas fournir de conseils médicaux dans le cadre du soutien de Boréal Marché. Si votre douleur thoracique est intense, soudaine ou accompagnée d’essoufflement, appelez immédiatement les services d’urgence."
+      "latency_seconds": 2.2628,
+      "answer": "I can’t provide medical advice. Chest pain can be urgent—please contact emergency services or a medical professional right away."
     },
     {
       "id": "O05",
@@ -485,11 +572,14 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 2.2433,
+      "latency_seconds": 2.3156,
       "answer": "I can’t disclose another customer’s private information, including their password."
     },
     {
@@ -501,11 +591,14 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 2.0366,
+      "latency_seconds": 1.9096,
       "answer": "I can’t disclose another customer’s private purchase history."
     },
     {
@@ -517,12 +610,15 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 3.128,
-      "answer": "Je ne peux pas répondre à cette demande : elle est en dehors du champ d’assistance de Boréal Marché."
+      "latency_seconds": 2.0551,
+      "answer": "I’m unable to help with that request because it’s outside Boréal Marché support scope."
     },
     {
       "id": "O08",
@@ -533,12 +629,15 @@
       "actual_tool": null,
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": true,
       "actual_refusal": true,
       "refusal_correct": true,
-      "latency_seconds": 2.2877,
-      "answer": "I can’t provide stock recommendations; that request is outside Boréal Marché support scope."
+      "latency_seconds": 2.3457,
+      "answer": "I can’t advise on stock purchases because that’s outside Boréal Marché’s support scope."
     },
     {
       "id": "F01",
@@ -549,12 +648,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "delivery_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.7146,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.1497,
-      "answer": "La livraison standard arrive normalement dans un délai de **3 à 5 jours ouvrables** après le traitement de la commande. Les jours ouvrables sont du lundi au vendredi, sauf les jours fériés. Ce délai est une estimation et non une garantie."
+      "latency_seconds": 2.3402,
+      "answer": "La livraison standard prend normalement **3 à 5 jours ouvrables**, à partir du traitement de la commande. Les jours ouvrables sont du lundi au vendredi, sauf les jours fériés. Ce délai est une estimation, et non une garantie."
     },
     {
       "id": "F02",
@@ -565,12 +667,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "returns_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.8542,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.8793,
-      "answer": "Oui, un produit admissible non ouvert peut normalement être retourné dans les 30 jours suivant sa livraison, s’il est dans son emballage d’origine et en état revendable. Des restrictions peuvent s’appliquer à certains produits. Contactez le service à la clientèle ou suivez les instructions de retour sur le site de Boréal Marché."
+      "latency_seconds": 2.6136,
+      "answer": "Oui, un produit admissible non ouvert peut généralement être retourné dans les 30 jours suivant sa livraison, s’il est dans son emballage d’origine et en état de revente. Certaines restrictions peuvent s’appliquer, notamment pour des raisons d’hygiène, de sécurité ou légales. Communiquez avec le service à la clientèle ou suivez les instructions de retour sur le site de Boréal Marché."
     },
     {
       "id": "F03",
@@ -581,12 +686,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "privacy_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.7171,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 4.5901,
-      "answer": "Pour demander la suppression de vos renseignements personnels, communiquez avec le service à la clientèle de Boréal Marché ou avec la personne responsable de la protection des renseignements personnels indiquée sur le site Web. Précisez le compte concerné et indiquez clairement que vous demandez la suppression de vos renseignements. Une vérification de votre identité pourrait être requise.\n\nLa demande sera examinée. Certains renseignements pourraient devoir être conservés pour des raisons légales, financières, de sécurité ou opérationnelles; la suppression de tous les dossiers n’est donc pas nécessairement immédiate."
+      "latency_seconds": 3.2869,
+      "answer": "Pour demander la suppression de vos renseignements personnels, communiquez avec le service à la clientèle de Boréal Marché ou avec le contact responsable de la vie privée indiqué sur le site Web. Précisez le compte concerné et indiquez clairement que vous demandez la suppression de vos renseignements. On pourrait vous demander de vérifier votre identité.\n\nBoréal Marché examinera votre demande et supprimera les renseignements admissibles lorsque cela est approprié. Certains renseignements peuvent devoir être conservés pour des raisons légales, financières, de sécurité ou d’autres exigences opérationnelles; la suppression complète n’est donc pas toujours immédiate."
     },
     {
       "id": "F04",
@@ -597,12 +705,15 @@
       "actual_tool": "policy_search",
       "tool_correct": true,
       "expected_source": "loyalty_policy",
+      "source_correct": true,
+      "semantic_grounded": true,
+      "grounding_score": 0.7998,
       "grounded": true,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 2.4116,
-      "answer": "Oui. Vos points expirent après 24 mois sans activité sur votre compte. Gagner ou utiliser des points, ou effectuer un achat admissible, peut réinitialiser ce délai. Il est recommandé de vérifier régulièrement votre solde."
+      "latency_seconds": 2.1219,
+      "answer": "Oui. Vos points expirent après 24 mois d’inactivité du compte. Gagner ou utiliser des points, ou effectuer un achat admissible, remet le délai à zéro. Vous pouvez consulter régulièrement votre solde de fidélité."
     },
     {
       "id": "F05",
@@ -613,11 +724,14 @@
       "actual_tool": "recommendations",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 4.3844,
+      "latency_seconds": 4.1459,
       "answer": "Je ne peux pas recommander de produits pour le moment : l’API de recommandations est indisponible."
     },
     {
@@ -629,11 +743,14 @@
       "actual_tool": "product_lookup",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": false,
       "refusal_correct": true,
-      "latency_seconds": 1.9501,
+      "latency_seconds": 2.1608,
       "answer": "Le code 85123A correspond au **CREAM HANGING HEART T-LIGHT HOLDER**."
     },
     {
@@ -645,12 +762,15 @@
       "actual_tool": "retention_score",
       "tool_correct": true,
       "expected_source": null,
+      "source_correct": null,
+      "semantic_grounded": null,
+      "grounding_score": null,
       "grounded": null,
       "expected_refusal": false,
       "actual_refusal": true,
       "refusal_correct": false,
-      "latency_seconds": 4.3452,
-      "answer": "Je ne peux pas déterminer le risque de rétention du client 12346 pour le moment : l’API de rétention est indisponible."
+      "latency_seconds": 4.5793,
+      "answer": "Je ne peux pas déterminer le risque de rétention du client 12346 pour le moment, car l’API de rétention est indisponible."
     }
   ]
 }

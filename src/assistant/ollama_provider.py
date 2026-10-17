@@ -297,7 +297,8 @@ Rules:
             citations = [
                 AssistantCitation(
                     source=item.source,
-                    section=item.section
+                    section=item.section,
+                    evidence=item.text
                 )
                 for item
                 in result.citations

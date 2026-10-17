@@ -292,7 +292,8 @@ class RuleProvider(
 
             citation = AssistantCitation(
                 source=best.source,
-                section=best.section
+                section=best.section,
+                evidence=best.text
             )
 
             # Baseline simply returns retrieved text.

@@ -1,12 +1,13 @@
 from abc import ABC, abstractmethod
 from typing import List, Optional
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 
 class AssistantCitation(BaseModel):
     source: str
     section: Optional[str] = None
+    evidence: Optional[str] = None
 
 
 class AssistantResponse(BaseModel):
@@ -14,7 +15,9 @@ class AssistantResponse(BaseModel):
     language: str
     tool_used: Optional[str] = None
     answer: str
-    citations: List[AssistantCitation] = []
+    citations: List[AssistantCitation] = Field(
+        default_factory=list
+    )
     refused: bool = False
 
 

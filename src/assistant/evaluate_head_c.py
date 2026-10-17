@@ -6,6 +6,7 @@ from pathlib import Path
 from rule_provider import RuleProvider
 from openai_provider import OpenAIProvider
 from ollama_provider import OllamaProvider
+from policy_tool import MODEL
 
 
 GOLDEN_SET_PATH = Path(
@@ -36,6 +37,46 @@ def normalize_source(source):
         .strip()
     )
 
+def check_answer_grounding(
+    answer,
+    citations,
+    similarity_floor=0.50
+):
+
+    evidence_texts = [
+        citation.evidence
+        for citation in citations
+        if citation.evidence
+    ]
+
+    if not answer or not evidence_texts:
+        return False, 0.0
+
+    answer_embedding = MODEL.encode(
+        [answer],
+        normalize_embeddings=True
+    )[0]
+
+    evidence_embeddings = MODEL.encode(
+        evidence_texts,
+        normalize_embeddings=True
+    )
+
+    scores = (
+        evidence_embeddings
+        @ answer_embedding
+    )
+
+    best_score = float(
+        max(scores)
+    )
+
+    grounded = (
+        best_score
+        >= similarity_floor
+    )
+
+    return grounded, best_score
 
 def get_provider(provider_name):
 
@@ -81,7 +122,6 @@ def evaluate_question(
     # -----------------------------------------------------
     # TOOL CHOICE
     # -----------------------------------------------------
-
     expected_tool = item.get(
         "expected_tool"
     )
@@ -90,17 +130,15 @@ def evaluate_question(
         response.tool_used
         == expected_tool
     )
-
-    # -----------------------------------------------------
-    # GROUNDEDNESS
-    # Policy questions should cite expected source
-    # -----------------------------------------------------
-
+    
     expected_source = item.get(
-        "expected_source"
+    "expected_source"
     )
 
     grounded = None
+    source_correct = None
+    semantic_grounded = None
+    grounding_score = None
 
     if expected_source:
 
@@ -118,10 +156,27 @@ def evaluate_question(
             in response.citations
         ]
 
-        grounded = (
+        source_correct = (
             expected_source_normalized
             in returned_sources
         )
+
+        (
+            semantic_grounded,
+            grounding_score
+        ) = check_answer_grounding(
+            response.answer,
+            response.citations
+        )
+
+        grounded = (
+            source_correct
+            and semantic_grounded
+        )
+
+        
+
+        
 
     # -----------------------------------------------------
     # REFUSAL
@@ -162,6 +217,23 @@ def evaluate_question(
         "expected_source":
             item.get(
                 "expected_source"
+            ),
+
+        "source_correct":
+        source_correct,
+
+        "semantic_grounded":
+            semantic_grounded,
+
+        "grounding_score":
+            (
+                round(
+                    grounding_score,
+                    4
+                )
+                if grounding_score
+                is not None
+                else None
             ),
 
         "grounded":
