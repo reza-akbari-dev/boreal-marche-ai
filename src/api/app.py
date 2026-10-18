@@ -8,7 +8,28 @@ import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
+import json
+import sys
+import joblib
+import pandas as pd
 
+from pathlib import Path
+from typing import List, Literal
+
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+
+ASSISTANT_PATH = Path(
+    "src/assistant"
+).resolve()
+
+sys.path.insert(
+    0,
+    str(ASSISTANT_PATH)
+)
+
+from provider_factory import get_provider
+from provider_base import AssistantCitation
 # ---------------------------------------------------------
 # PATHS
 # ---------------------------------------------------------
@@ -135,6 +156,24 @@ class RecommendationResponse(BaseModel):
         RecommendationItem
     ]
 
+class ChatRequest(BaseModel):
+    question: str
+    provider: Literal[
+        "rule",
+        "openai",
+        "ollama"
+    ] = "rule"
+
+
+class ChatResponse(BaseModel):
+    provider: str
+    language: str
+    tool_used: str | None = None
+    answer: str
+    citations: List[
+        AssistantCitation
+    ]
+    refused: bool
 
 # ---------------------------------------------------------
 # RETENTION ENDPOINT
@@ -379,7 +418,43 @@ def recommendations(
             results
     )
 
+# ---------------------------------------------------------
+# CHAT ENDPOINT
+# ---------------------------------------------------------
 
+@app.post(
+    "/chat",
+    response_model=ChatResponse
+)
+def chat(
+    request: ChatRequest
+):
+
+    try:
+        provider = get_provider(
+            request.provider
+        )
+
+        result = provider.answer(
+            request.question
+        )
+
+        return ChatResponse(
+            provider=result.provider,
+            language=result.language,
+            tool_used=result.tool_used,
+            answer=result.answer,
+            citations=result.citations,
+            refused=result.refused
+        )
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=str(error)
+        )
+
+    
 # ---------------------------------------------------------
 # HEALTH CHECK
 # ---------------------------------------------------------

@@ -3,9 +3,7 @@ import sys
 import time
 from pathlib import Path
 
-from rule_provider import RuleProvider
-from openai_provider import OpenAIProvider
-from ollama_provider import OllamaProvider
+from provider_factory import get_provider
 from policy_tool import MODEL
 
 
@@ -77,22 +75,6 @@ def check_answer_grounding(
     )
 
     return grounded, best_score
-
-def get_provider(provider_name):
-
-    if provider_name == "rule":
-        return RuleProvider()
-
-    if provider_name == "openai":
-        return OpenAIProvider()
-
-    if provider_name == "ollama":
-        return OllamaProvider()
-
-    raise ValueError(
-        "Provider must be one of: "
-        "rule, openai, ollama"
-    )
 
 
 def get_output_path(provider_name):
