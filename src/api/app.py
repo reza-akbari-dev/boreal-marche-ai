@@ -1,23 +1,17 @@
-from pathlib import Path
-from typing import List
-
-import json
-import joblib
-import pandas as pd
-
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-
 import json
 import sys
-import joblib
-import pandas as pd
-
 from pathlib import Path
 from typing import List, Literal
 
+import joblib
+import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
+
+
+# ---------------------------------------------------------
+# ASSISTANT IMPORT PATH
+# ---------------------------------------------------------
 
 ASSISTANT_PATH = Path(
     "src/assistant"
@@ -28,8 +22,10 @@ sys.path.insert(
     str(ASSISTANT_PATH)
 )
 
-from provider_factory import get_provider
 from provider_base import AssistantCitation
+from provider_factory import get_provider
+
+
 # ---------------------------------------------------------
 # PATHS
 # ---------------------------------------------------------
@@ -74,8 +70,9 @@ with open(
     "r",
     encoding="utf-8"
 ) as file:
-    model_metadata = json.load(file)
-
+    model_metadata = json.load(
+        file
+    )
 
 MODEL_FEATURES = model_metadata[
     "features"
@@ -87,14 +84,10 @@ RETENTION_THRESHOLD = float(
     ]
 )
 
-
 customer_features = pd.read_parquet(
     FEATURES_PATH
 )
 
-
-# Keep only the most recent feature snapshot
-# available for each customer.
 customer_features = (
     customer_features
     .sort_values(
@@ -134,6 +127,20 @@ class RetentionResponse(BaseModel):
     recommend_retention_offer: bool
 
 
+class PredictRequest(BaseModel):
+    customer_id: str
+
+
+class PredictBatchRequest(BaseModel):
+    customer_ids: List[str]
+
+
+class PredictBatchResponse(BaseModel):
+    predictions: List[
+        RetentionResponse
+    ]
+
+
 class RecommendationRequest(BaseModel):
     basket_codes: List[str]
     top_k: int = 5
@@ -156,6 +163,7 @@ class RecommendationResponse(BaseModel):
         RecommendationItem
     ]
 
+
 class ChatRequest(BaseModel):
     question: str
     provider: Literal[
@@ -175,17 +183,19 @@ class ChatResponse(BaseModel):
     ]
     refused: bool
 
+class MetricsResponse(BaseModel):
+    total_customers: int
+    total_recommendation_rules: int
+    retention_threshold: float
+    service_version: str
+
 # ---------------------------------------------------------
-# RETENTION ENDPOINT
+# RETENTION / PREDICTION HELPER
 # ---------------------------------------------------------
 
-@app.get(
-    "/retention/{customer_id}",
-    response_model=RetentionResponse
-)
-def retention_score(
+def predict_retention_for_customer(
     customer_id: str
-):
+) -> RetentionResponse:
 
     customer_id = str(
         customer_id
@@ -207,9 +217,7 @@ def retention_score(
     if matches.empty:
         raise HTTPException(
             status_code=404,
-            detail=(
-                "Customer not found."
-            )
+            detail="Customer not found."
         )
 
     row = matches.iloc[
@@ -252,6 +260,55 @@ def retention_score(
 
         recommend_retention_offer=
             recommend_offer
+    )
+
+
+# ---------------------------------------------------------
+# PREDICTION ENDPOINTS
+# ---------------------------------------------------------
+
+@app.get(
+    "/retention/{customer_id}",
+    response_model=RetentionResponse
+)
+def retention_score(
+    customer_id: str
+):
+    return predict_retention_for_customer(
+        customer_id
+    )
+
+
+@app.post(
+    "/predict",
+    response_model=RetentionResponse
+)
+def predict(
+    request: PredictRequest
+):
+    return predict_retention_for_customer(
+        request.customer_id
+    )
+
+
+@app.post(
+    "/predict/batch",
+    response_model=PredictBatchResponse
+)
+def predict_batch(
+    request: PredictBatchRequest
+):
+
+    predictions = [
+        predict_retention_for_customer(
+            customer_id
+        )
+        for customer_id
+        in request.customer_ids
+    ]
+
+    return PredictBatchResponse(
+        predictions=predictions
     )
 
 
@@ -363,7 +420,7 @@ def recommend_products(
 
 
 # ---------------------------------------------------------
-# RECOMMENDATION ENDPOINT
+# RECOMMENDATION ENDPOINTS
 # ---------------------------------------------------------
 
 @app.post(
@@ -418,6 +475,19 @@ def recommendations(
             results
     )
 
+
+@app.post(
+    "/recommend",
+    response_model=RecommendationResponse
+)
+def recommend(
+    request: RecommendationRequest
+):
+    return recommendations(
+        request
+    )
+
+
 # ---------------------------------------------------------
 # CHAT ENDPOINT
 # ---------------------------------------------------------
@@ -454,9 +524,91 @@ def chat(
             detail=str(error)
         )
 
-    
+
 # ---------------------------------------------------------
-# HEALTH CHECK
+# HEALTH / READINESS / VERSION
+# ---------------------------------------------------------
+
+@app.get("/health")
+def health():
+    return {
+        "status": "ok"
+    }
+
+
+@app.get("/ready")
+def ready():
+
+    checks = {
+        "retention_model":
+            retention_model is not None,
+
+        "customer_features":
+            not customer_features.empty,
+
+        "recommendation_rules":
+            len(
+                recommendation_rules
+            ) > 0
+    }
+
+    is_ready = all(
+        checks.values()
+    )
+
+    if not is_ready:
+        raise HTTPException(
+            status_code=503,
+            detail={
+                "status":
+                    "not_ready",
+
+                "checks":
+                    checks
+            }
+        )
+
+    return {
+        "status":
+            "ready",
+
+        "checks":
+            checks
+    }
+
+
+@app.get("/version")
+def version():
+    return {
+        "service":
+            "Boréal Marché API",
+
+        "version":
+            app.version
+    }
+
+@app.get(
+    "/metrics",
+    response_model=MetricsResponse
+)
+def metrics():
+
+    return MetricsResponse(
+        total_customers=
+            len(customer_features),
+
+        total_recommendation_rules=
+            len(recommendation_rules),
+
+        retention_threshold=
+            RETENTION_THRESHOLD,
+
+        service_version=
+            app.version
+    )
+
+# ---------------------------------------------------------
+# ROOT
 # ---------------------------------------------------------
 
 @app.get("/")
