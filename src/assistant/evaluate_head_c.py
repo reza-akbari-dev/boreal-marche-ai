@@ -482,6 +482,20 @@ def main():
 
     golden_set = load_golden_set()
 
+    policy_only = (
+        "--policy-only"
+        in sys.argv
+    )
+
+    if policy_only:
+        golden_set = [
+            item
+            for item in golden_set
+            if item.get(
+                "expected_source"
+            )
+        ]
+
     results = []
 
     for item in golden_set:
