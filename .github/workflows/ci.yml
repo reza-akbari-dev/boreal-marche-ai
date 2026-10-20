@@ -34,3 +34,6 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -f docker/Dockerfile -t boreal-marche-api:ci .
+
+      - name: Secret scan with Gitleaks
+        uses: gitleaks/gitleaks-action@v2
