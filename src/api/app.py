@@ -1,8 +1,7 @@
 import json
 import sys
 from pathlib import Path
-from typing import List, Literal
-
+from typing import Any, List, Literal
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
@@ -53,12 +52,14 @@ RULES_PATH = Path(
 # APPLICATION STATE
 # ---------------------------------------------------------
 
-retention_model = None
-MODEL_FEATURES = []
-RETENTION_THRESHOLD = 0.0
+retention_model: Any = None
+MODEL_FEATURES: list[str] = []
+RETENTION_THRESHOLD: float = 0.0
 
 customer_features = pd.DataFrame()
-recommendation_rules = []
+recommendation_rules: list[
+    dict[str, Any]
+] = []
 
 
 # ---------------------------------------------------------

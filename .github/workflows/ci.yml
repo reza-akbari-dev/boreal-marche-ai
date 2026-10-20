@@ -21,7 +21,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest pytest-cov ruff
+          pip install pytest pytest-cov ruff mypy
 
       - name: Run Ruff critical checks
         run: |
@@ -37,3 +37,7 @@ jobs:
 
       - name: Secret scan with Gitleaks
         uses: gitleaks/gitleaks-action@v2
+
+      - name: Run mypy type check
+        run: |
+          mypy src/api/app.py --ignore-missing-imports
