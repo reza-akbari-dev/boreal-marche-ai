@@ -22,3 +22,6 @@ data/raw/*
 Thumbs.db
 
 mlflow.db
+
+.coverage
+data/logs/
