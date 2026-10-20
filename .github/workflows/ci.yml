@@ -21,8 +21,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest
+          pip install pytest pytest-cov ruff
 
-      - name: Run Head C tool-choice test
+      - name: Run Ruff critical checks
         run: |
-          python -m pytest tests/test_head_c_tool_choice.py -v
+          ruff check src/api src/assistant tests/test_head_c_tool_choice.py --select=E9,F63,F7,F82,F601
+
+      - name: Run tests with coverage
+        run: |
+          python -m pytest tests -v --cov=src --cov-report=term-missing

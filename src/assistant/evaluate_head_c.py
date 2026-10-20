@@ -408,11 +408,6 @@ def summarize(
                 6
             ),
 
-        "average_cost_usd":
-            round(
-                average_cost,
-                6
-            )
     }
 
 
