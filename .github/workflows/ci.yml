@@ -30,3 +30,7 @@ jobs:
       - name: Run tests with coverage
         run: |
           python -m pytest tests -v --cov=src --cov-report=term-missing
+
+      - name: Build Docker image
+        run: |
+          docker build -f docker/Dockerfile -t boreal-marche-api:ci .
