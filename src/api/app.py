@@ -6,8 +6,12 @@ from typing import List, Literal
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-
+from pydantic import BaseModel, ConfigDict
+from contextlib import asynccontextmanager
+from src.api.prediction_log import (
+    init_prediction_db,
+    log_prediction
+)
 
 # ---------------------------------------------------------
 # ASSISTANT IMPORT PATH
@@ -45,6 +49,84 @@ FEATURES_PATH = Path(
 RULES_PATH = Path(
     "data/gold/recommendations/association_rules.json"
 )
+# ---------------------------------------------------------
+# APPLICATION STATE
+# ---------------------------------------------------------
+
+retention_model = None
+MODEL_FEATURES = []
+RETENTION_THRESHOLD = 0.0
+
+customer_features = pd.DataFrame()
+recommendation_rules = []
+
+
+# ---------------------------------------------------------
+# FASTAPI LIFESPAN
+# ---------------------------------------------------------
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+
+    global retention_model
+    global MODEL_FEATURES
+    global RETENTION_THRESHOLD
+    global customer_features
+    global recommendation_rules
+
+    # Load retention model
+    retention_model = joblib.load(
+        MODEL_PATH
+    )
+
+    # Load model metadata
+    with open(
+        MODEL_METADATA_PATH,
+        "r",
+        encoding="utf-8"
+    ) as file:
+        model_metadata = json.load(
+            file
+        )
+
+    MODEL_FEATURES = model_metadata[
+        "features"
+    ]
+
+    RETENTION_THRESHOLD = float(
+        model_metadata[
+            "business_threshold"
+        ]
+    )
+
+    # Load customer features
+    customer_features = pd.read_parquet(
+        FEATURES_PATH
+    )
+
+    customer_features = (
+        customer_features
+        .sort_values(
+            "cutoff_date"
+        )
+        .groupby(
+            "Customer ID",
+            as_index=False
+        )
+        .tail(1)
+    )
+
+    # Load recommendation rules
+    with open(
+        RULES_PATH,
+        "r",
+        encoding="utf-8"
+    ) as file:
+        recommendation_rules = json.load(
+            file
+        )
+    init_prediction_db()
+    yield
 
 
 # ---------------------------------------------------------
@@ -53,73 +135,17 @@ RULES_PATH = Path(
 
 app = FastAPI(
     title="Boréal Marché API",
-    version="1.0"
+    version="1.0",
+    lifespan=lifespan
 )
-
-
-# ---------------------------------------------------------
-# LOAD RETENTION MODEL
-# ---------------------------------------------------------
-
-retention_model = joblib.load(
-    MODEL_PATH
-)
-
-with open(
-    MODEL_METADATA_PATH,
-    "r",
-    encoding="utf-8"
-) as file:
-    model_metadata = json.load(
-        file
-    )
-
-MODEL_FEATURES = model_metadata[
-    "features"
-]
-
-RETENTION_THRESHOLD = float(
-    model_metadata[
-        "business_threshold"
-    ]
-)
-
-customer_features = pd.read_parquet(
-    FEATURES_PATH
-)
-
-customer_features = (
-    customer_features
-    .sort_values(
-        "cutoff_date"
-    )
-    .groupby(
-        "Customer ID",
-        as_index=False
-    )
-    .tail(1)
-)
-
-
-# ---------------------------------------------------------
-# LOAD RECOMMENDATION RULES
-# ---------------------------------------------------------
-
-with open(
-    RULES_PATH,
-    "r",
-    encoding="utf-8"
-) as file:
-    recommendation_rules = json.load(
-        file
-    )
-
 
 # ---------------------------------------------------------
 # PYDANTIC REQUEST / RESPONSE MODELS
 # ---------------------------------------------------------
+class APIModel(BaseModel):
+    model_config = ConfigDict(extra="forbid")
 
-class RetentionResponse(BaseModel):
+class RetentionResponse(APIModel):
     customer_id: str
     return_probability: float
     at_risk_probability: float
@@ -127,26 +153,26 @@ class RetentionResponse(BaseModel):
     recommend_retention_offer: bool
 
 
-class PredictRequest(BaseModel):
+class PredictRequest(APIModel):
     customer_id: str
 
 
-class PredictBatchRequest(BaseModel):
+class PredictBatchRequest(APIModel):
     customer_ids: List[str]
 
 
-class PredictBatchResponse(BaseModel):
+class PredictBatchResponse(APIModel):
     predictions: List[
         RetentionResponse
     ]
 
 
-class RecommendationRequest(BaseModel):
+class RecommendationRequest(APIModel):
     basket_codes: List[str]
     top_k: int = 5
 
 
-class RecommendationItem(BaseModel):
+class RecommendationItem(APIModel):
     product_code: str
     product_name: str
     confidence: float
@@ -156,7 +182,7 @@ class RecommendationItem(BaseModel):
     because_of: List[str]
 
 
-class RecommendationResponse(BaseModel):
+class RecommendationResponse(APIModel):
     strategy: str
     basket_codes: List[str]
     recommendations: List[
@@ -164,7 +190,7 @@ class RecommendationResponse(BaseModel):
     ]
 
 
-class ChatRequest(BaseModel):
+class ChatRequest(APIModel):
     question: str
     provider: Literal[
         "rule",
@@ -173,7 +199,7 @@ class ChatRequest(BaseModel):
     ] = "rule"
 
 
-class ChatResponse(BaseModel):
+class ChatResponse(APIModel):
     provider: str
     language: str
     tool_used: str | None = None
@@ -183,12 +209,11 @@ class ChatResponse(BaseModel):
     ]
     refused: bool
 
-class MetricsResponse(BaseModel):
+class MetricsResponse(APIModel):
     total_customers: int
     total_recommendation_rules: int
     retention_threshold: float
     service_version: str
-
 # ---------------------------------------------------------
 # RETENTION / PREDICTION HELPER
 # ---------------------------------------------------------
@@ -244,7 +269,14 @@ def predict_retention_for_customer(
         return_probability
         <= RETENTION_THRESHOLD
     )
-
+    log_prediction(
+    customer_id=customer_id,
+    return_probability=return_probability,
+    at_risk_probability=at_risk_probability,
+    threshold=RETENTION_THRESHOLD,
+    recommend_retention_offer=
+        recommend_offer
+    )
     return RetentionResponse(
         customer_id=
             customer_id,
