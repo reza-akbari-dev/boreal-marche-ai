@@ -19,11 +19,12 @@ st.set_page_config(
 st.title("Boréal Marché Customer Intelligence")
 
 
-tab1, tab2, tab3 = st.tabs(
+tab1, tab2, tab3, tab4 = st.tabs(
     [
         "Retention",
         "Recommendations",
-        "Assistant"
+        "Assistant",
+        "Monitoring"
     ]
 )
 
@@ -196,3 +197,39 @@ with tab3:
             st.error(
                 response.text
             )
+
+with tab4:
+    st.subheader("Monitoring Dashboard")
+
+    response = requests.get(
+        f"{API_URL}/monitoring",
+        timeout=60
+    )
+
+    if response.ok:
+        result = response.json()
+
+        st.metric(
+            "Total predictions",
+            result["total_predictions"]
+        )
+
+        st.metric(
+            "Average return probability",
+            f"{result['average_return_probability']:.1%}"
+        )
+
+        st.metric(
+            "Average at-risk probability",
+            f"{result['average_at_risk_probability']:.1%}"
+        )
+
+        st.metric(
+            "Retention offer rate",
+            f"{result['retention_offer_rate']:.1%}"
+        )
+
+    else:
+        st.error(
+            response.text
+        )

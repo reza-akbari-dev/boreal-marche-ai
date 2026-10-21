@@ -194,3 +194,70 @@ def log_prediction(
         )
 
         connection.commit()
+
+def get_prediction_summary():
+    if DATABASE_URL:
+        with psycopg.connect(
+            DATABASE_URL
+        ) as connection:
+
+            row = connection.execute(
+                """
+                SELECT
+                    COUNT(*),
+                    COALESCE(
+                        AVG(return_probability),
+                        0
+                    ),
+                    COALESCE(
+                        AVG(at_risk_probability),
+                        0
+                    ),
+                    COALESCE(
+                        AVG(
+                            CASE
+                                WHEN recommend_retention_offer
+                                THEN 1.0
+                                ELSE 0.0
+                            END
+                        ),
+                        0
+                    )
+                FROM predictions
+                """
+            ).fetchone()
+
+    else:
+        with sqlite3.connect(
+            DB_PATH
+        ) as connection:
+
+            row = connection.execute(
+                """
+                SELECT
+                    COUNT(*),
+                    COALESCE(
+                        AVG(return_probability),
+                        0
+                    ),
+                    COALESCE(
+                        AVG(at_risk_probability),
+                        0
+                    ),
+                    COALESCE(
+                        AVG(recommend_retention_offer),
+                        0
+                    )
+                FROM predictions
+                """
+            ).fetchone()
+
+    return {
+        "total_predictions": int(row[0]),
+        "average_return_probability":
+            float(row[1]),
+        "average_at_risk_probability":
+            float(row[2]),
+        "retention_offer_rate":
+            float(row[3])
+    }

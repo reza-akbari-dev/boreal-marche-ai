@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict
 from contextlib import asynccontextmanager
 from src.api.prediction_log import (
+    get_prediction_summary,
     init_prediction_db,
     log_prediction
 )
@@ -239,6 +240,12 @@ class VersionResponse(APIModel):
 class RootResponse(APIModel):
     status: str
     service: str
+
+class MonitoringResponse(APIModel):
+    total_predictions: int
+    average_return_probability: float
+    average_at_risk_probability: float
+    retention_offer_rate: float
 
 # ---------------------------------------------------------
 # RETENTION / PREDICTION HELPER
@@ -662,6 +669,17 @@ def metrics():
             app.version
     )
 
+@app.get(
+    "/monitoring",
+    response_model=MonitoringResponse
+)
+def monitoring():
+
+    summary = get_prediction_summary()
+
+    return MonitoringResponse(
+        **summary
+    )
 
 # ---------------------------------------------------------
 # ROOT
