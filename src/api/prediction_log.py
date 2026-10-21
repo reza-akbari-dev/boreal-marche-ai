@@ -1,3 +1,4 @@
+import json
 import os
 import sqlite3
 from datetime import datetime, timezone
@@ -30,8 +31,18 @@ def init_prediction_db():
                     return_probability DOUBLE PRECISION NOT NULL,
                     at_risk_probability DOUBLE PRECISION NOT NULL,
                     threshold DOUBLE PRECISION NOT NULL,
-                    recommend_retention_offer BOOLEAN NOT NULL
+                    recommend_retention_offer BOOLEAN NOT NULL,
+                    event_json JSONB
                 )
+                """
+            )
+
+            # Existing databases may not have this column yet.
+            connection.execute(
+                """
+                ALTER TABLE predictions
+                ADD COLUMN IF NOT EXISTS
+                event_json JSONB
                 """
             )
 
@@ -57,10 +68,30 @@ def init_prediction_db():
                 return_probability REAL NOT NULL,
                 at_risk_probability REAL NOT NULL,
                 threshold REAL NOT NULL,
-                recommend_retention_offer INTEGER NOT NULL
+                recommend_retention_offer INTEGER NOT NULL,
+                event_json TEXT
             )
             """
         )
+
+        columns = connection.execute(
+            """
+            PRAGMA table_info(predictions)
+            """
+        ).fetchall()
+
+        column_names = {
+            column[1]
+            for column in columns
+        }
+
+        if "event_json" not in column_names:
+            connection.execute(
+                """
+                ALTER TABLE predictions
+                ADD COLUMN event_json TEXT
+                """
+            )
 
         connection.commit()
 
@@ -76,6 +107,21 @@ def log_prediction(
         timezone.utc
     ).isoformat()
 
+    event = {
+        "event_type": "retention_prediction",
+        "timestamp_utc": timestamp_utc,
+        "customer_id": customer_id,
+        "return_probability": return_probability,
+        "at_risk_probability": at_risk_probability,
+        "threshold": threshold,
+        "recommend_retention_offer":
+            recommend_retention_offer
+    }
+
+    event_json = json.dumps(
+        event
+    )
+
     if DATABASE_URL:
         with psycopg.connect(
             DATABASE_URL
@@ -89,9 +135,18 @@ def log_prediction(
                     return_probability,
                     at_risk_probability,
                     threshold,
-                    recommend_retention_offer
+                    recommend_retention_offer,
+                    event_json
                 )
-                VALUES (%s, %s, %s, %s, %s, %s)
+                VALUES (
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    %s,
+                    %s::jsonb
+                )
                 """,
                 (
                     timestamp_utc,
@@ -99,7 +154,8 @@ def log_prediction(
                     return_probability,
                     at_risk_probability,
                     threshold,
-                    recommend_retention_offer
+                    recommend_retention_offer,
+                    event_json
                 )
             )
 
@@ -119,9 +175,10 @@ def log_prediction(
                 return_probability,
                 at_risk_probability,
                 threshold,
-                recommend_retention_offer
+                recommend_retention_offer,
+                event_json
             )
-            VALUES (?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 timestamp_utc,
@@ -131,7 +188,8 @@ def log_prediction(
                 threshold,
                 int(
                     recommend_retention_offer
-                )
+                ),
+                event_json
             )
         )
 
