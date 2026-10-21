@@ -215,6 +215,31 @@ class MetricsResponse(APIModel):
     total_recommendation_rules: int
     retention_threshold: float
     service_version: str
+
+class HealthResponse(APIModel):
+    status: str
+
+
+class ReadyChecks(APIModel):
+    retention_model: bool
+    customer_features: bool
+    recommendation_rules: bool
+
+
+class ReadyResponse(APIModel):
+    status: str
+    checks: ReadyChecks
+
+
+class VersionResponse(APIModel):
+    service: str
+    version: str
+
+
+class RootResponse(APIModel):
+    status: str
+    service: str
+
 # ---------------------------------------------------------
 # RETENTION / PREDICTION HELPER
 # ---------------------------------------------------------
@@ -562,63 +587,61 @@ def chat(
 # HEALTH / READINESS / VERSION
 # ---------------------------------------------------------
 
-@app.get("/health")
+@app.get(
+    "/health",
+    response_model=HealthResponse
+)
 def health():
-    return {
-        "status": "ok"
-    }
+    return HealthResponse(
+        status="ok"
+    )
 
 
-@app.get("/ready")
+@app.get(
+    "/ready",
+    response_model=ReadyResponse
+)
 def ready():
 
-    checks = {
-        "retention_model":
-            retention_model is not None,
-
-        "customer_features":
-            not customer_features.empty,
-
-        "recommendation_rules":
-            len(
-                recommendation_rules
-            ) > 0
-    }
-
-    is_ready = all(
-        checks.values()
+    checks = ReadyChecks(
+        retention_model=retention_model is not None,
+        customer_features=not customer_features.empty,
+        recommendation_rules=len(
+            recommendation_rules
+        ) > 0
     )
+
+    is_ready = all([
+        checks.retention_model,
+        checks.customer_features,
+        checks.recommendation_rules
+    ])
 
     if not is_ready:
         raise HTTPException(
             status_code=503,
             detail={
-                "status":
-                    "not_ready",
-
-                "checks":
-                    checks
+                "status": "not_ready",
+                "checks": checks.model_dump()
             }
         )
 
-    return {
-        "status":
-            "ready",
-
-        "checks":
-            checks
-    }
+    return ReadyResponse(
+        status="ready",
+        checks=checks
+    )
 
 
-@app.get("/version")
+@app.get(
+    "/version",
+    response_model=VersionResponse
+)
 def version():
-    return {
-        "service":
-            "Boréal Marché API",
+    return VersionResponse(
+        service="Boréal Marché API",
+        version=app.version
+    )
 
-        "version":
-            app.version
-    }
 
 @app.get(
     "/metrics",
@@ -627,17 +650,31 @@ def version():
 def metrics():
 
     return MetricsResponse(
-        total_customers=
-            len(customer_features),
-
-        total_recommendation_rules=
-            len(recommendation_rules),
-
+        total_customers=len(
+            customer_features
+        ),
+        total_recommendation_rules=len(
+            recommendation_rules
+        ),
         retention_threshold=
             RETENTION_THRESHOLD,
-
         service_version=
             app.version
+    )
+
+
+# ---------------------------------------------------------
+# ROOT
+# ---------------------------------------------------------
+
+@app.get(
+    "/",
+    response_model=RootResponse
+)
+def root():
+    return RootResponse(
+        status="ok",
+        service="Boréal Marché API"
     )
 
 # ---------------------------------------------------------
