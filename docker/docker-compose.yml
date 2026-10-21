@@ -11,11 +11,31 @@ services:
 
     environment:
       OLLAMA_HOST: http://ollama:11434
+      DATABASE_URL: postgresql://boreal:boreal_dev_password@db:5432/boreal_marche
 
     restart: unless-stopped
 
     depends_on:
       - ollama
+      - db
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/frontend.Dockerfile
+
+    container_name: boreal-marche-frontend
+
+    ports:
+      - "8501:8501"
+
+    environment:
+      API_URL: http://api:8000
+
+    depends_on:
+      - api
+
+    restart: unless-stopped
 
   ollama:
     image: ollama/ollama:latest
@@ -27,5 +47,27 @@ services:
 
     restart: unless-stopped
 
+  db:
+    image: postgres:16
+
+    container_name: boreal-marche-db
+
+    environment:
+      POSTGRES_DB: boreal_marche
+      POSTGRES_USER: boreal
+      POSTGRES_PASSWORD: boreal_dev_password
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U boreal -d boreal_marche"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
 volumes:
   ollama_data:
+  postgres_data:

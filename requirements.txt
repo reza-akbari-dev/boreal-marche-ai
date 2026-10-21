@@ -11,3 +11,6 @@ uvicorn
 openai
 ollama
 pytest
+psycopg[binary]
+streamlit
+requests
