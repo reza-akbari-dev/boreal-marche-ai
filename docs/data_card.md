@@ -12,6 +12,12 @@ After cleaning, the silver dataset contained:
 
 `802,661` rows.
 
+The underlying dataset is the public UCI Online Retail II dataset.
+
+For this educational capstone, the dataset was re-skinned as **Boréal Marché** to create a realistic business scenario.
+
+The data is not proprietary Boréal Marché customer data.
+
 ---
 
 ## 2. Cleaning Rules
