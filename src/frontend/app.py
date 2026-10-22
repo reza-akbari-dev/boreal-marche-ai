@@ -18,13 +18,37 @@ st.set_page_config(
 
 st.title("Boréal Marché Customer Intelligence")
 
+language = st.selectbox(
+    "Language / Langue",
+    ["English", "Français"]
+)
 
-tab1, tab2, tab3, tab4 = st.tabs(
+TEXT = {
+    "English": {
+        "retention": "Retention",
+        "recommendations": "Recommendations",
+        "assistant": "Assistant",
+        "monitoring": "Monitoring",
+        "about": "About"
+    },
+    "Français": {
+        "retention": "Rétention",
+        "recommendations": "Recommandations",
+        "assistant": "Assistant",
+        "monitoring": "Surveillance",
+        "about": "À propos"
+    }
+}
+
+t = TEXT[language]
+
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
-        "Retention",
-        "Recommendations",
-        "Assistant",
-        "Monitoring"
+        t["retention"],
+        t["recommendations"],
+        t["assistant"],
+        t["monitoring"],
+        t["about"]
     ]
 )
 
@@ -201,35 +225,111 @@ with tab3:
 with tab4:
     st.subheader("Monitoring Dashboard")
 
-    response = requests.get(
-        f"{API_URL}/monitoring",
-        timeout=60
+    try:
+        response = requests.get(
+            f"{API_URL}/monitoring",
+            timeout=60
+        )
+
+        if response.ok:
+            result = response.json()
+
+            st.metric(
+                "Total predictions",
+                result["total_predictions"]
+            )
+
+            st.metric(
+                "Average return probability",
+                f"{result['average_return_probability']:.1%}"
+            )
+
+            st.metric(
+                "Average at-risk probability",
+                f"{result['average_at_risk_probability']:.1%}"
+            )
+
+            st.metric(
+                "Retention offer rate",
+                f"{result['retention_offer_rate']:.1%}"
+            )
+
+            status = result["status"]
+
+            if status == "green":
+                st.success("System status: GREEN")
+            elif status == "yellow":
+                st.warning("System status: YELLOW")
+            else:
+                st.error("System status: RED")
+
+        else:
+            st.error(
+                "Monitoring service returned an error."
+            )
+
+    except requests.RequestException:
+        st.warning(
+            "Monitoring API is currently unavailable."
+        )
+
+with tab5:
+    st.subheader("About Boréal Marché")
+
+    st.markdown(
+        """
+        ### Model
+
+        The retention model is a Gradient Boosting Classifier.
+
+        It estimates the probability that a customer will return and helps identify customers who may need a retention offer.
+
+        Final model performance:
+
+        - PR-AUC: 0.7594
+        - ROC-AUC: 0.7800
+        - Brier score: 0.2010
+        - Business threshold: 0.51
+
+        ### Data provenance
+
+        The project uses the public UCI Online Retail II dataset.
+
+        The dataset was re-skinned as **Boréal Marché** for this educational project.
+
+        The original dataset contains historical retail transactions and is not proprietary Boréal Marché customer data.
+
+        ### Privacy
+
+        Customer information should only be used for the purposes required by the system.
+
+        The project follows data-minimization principles and avoids exposing unnecessary personal information.
+
+        Model predictions are intended to support human decisions and should not be treated as automatic final decisions.
+
+        ### Human review
+
+        A retention recommendation does not automatically trigger an action.
+
+        A human user reviews the recommendation before a customer retention action is taken.
+
+        ### Architecture
+
+        Main system components:
+
+        **Streamlit Frontend**
+        → **FastAPI API**
+        → **Retention Model / Recommendation Engine / Assistant**
+        → **PostgreSQL Database**
+
+        The assistant can use Rule, OpenAI, or Ollama providers.
+
+        ### Project documentation
+
+        Additional documentation is available in:
+
+        - `docs/model_card.md`
+        - `docs/data_card.md`
+        - `docs/governance.md`
+        """
     )
-
-    if response.ok:
-        result = response.json()
-
-        st.metric(
-            "Total predictions",
-            result["total_predictions"]
-        )
-
-        st.metric(
-            "Average return probability",
-            f"{result['average_return_probability']:.1%}"
-        )
-
-        st.metric(
-            "Average at-risk probability",
-            f"{result['average_at_risk_probability']:.1%}"
-        )
-
-        st.metric(
-            "Retention offer rate",
-            f"{result['retention_offer_rate']:.1%}"
-        )
-
-    else:
-        st.error(
-            response.text
-        )
