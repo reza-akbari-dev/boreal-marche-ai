@@ -2,6 +2,12 @@ name: Retrain Model
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"
+
+permissions:
+  contents: write
+  pull-requests: write
 
 jobs:
   retrain:
@@ -21,18 +27,67 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Retrain final retention model
+      - name: Download raw dataset
+        run: |
+          python src/data/download_raw.py
+
+      - name: Clean data
+        run: |
+          python src/data/clean.py
+
+      - name: Build customer features
+        run: |
+          python src/features/build_features.py
+
+      - name: Rebuild recommendation baskets
+        run: |
+          python src/recommendations/build_baskets.py
+
+      - name: Re-mine recommendation rules
+        run: |
+          python src/recommendations/build_rules.py
+
+      - name: Tune model and log runs to MLflow
+        run: |
+          python src/models/tune_models.py
+
+      - name: Build final retention model
         run: |
           python src/models/save_final_model.py
 
-      - name: Verify model artifact exists
+      - name: Check promotion criteria
+        run: |
+          python src/models/check_promotion.py
+
+      - name: Verify model artifact
         run: |
           test -f models/retention_model.joblib
+          test -f models/retention_model_metadata.json
 
-      - name: Upload retrained model artifact
+      - name: Upload retrained artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: retention-model
+          name: weekly-retraining-artifacts
           path: |
             models/retention_model.joblib
             models/retention_model_metadata.json
+            data/gold/recommendations/association_rules.json
+
+      - name: Create pull request with retrained artifacts
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: "Update retrained model artifacts"
+          branch: automated/retrain-model
+          delete-branch: true
+          title: "Weekly model retraining update"
+          body: |
+            Automated weekly retraining completed successfully.
+
+            Promotion criteria passed.
+
+            This pull request contains updated model and recommendation artifacts.
+
+            Please review the new metrics before merging.
+          labels: |
+            automated-retraining
+            model-update
