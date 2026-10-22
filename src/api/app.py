@@ -241,12 +241,13 @@ class RootResponse(APIModel):
     status: str
     service: str
 
+
 class MonitoringResponse(APIModel):
     total_predictions: int
     average_return_probability: float
     average_at_risk_probability: float
     retention_offer_rate: float
-
+    status: str
 # ---------------------------------------------------------
 # RETENTION / PREDICTION HELPER
 # ---------------------------------------------------------
@@ -677,8 +678,20 @@ def monitoring():
 
     summary = get_prediction_summary()
 
+    offer_rate = summary[
+        "retention_offer_rate"
+    ]
+
+    if offer_rate < 0.60:
+        status = "green"
+    elif offer_rate < 0.80:
+        status = "yellow"
+    else:
+        status = "red"
+
     return MonitoringResponse(
-        **summary
+        **summary,
+        status=status
     )
 
 # ---------------------------------------------------------
