@@ -14,3 +14,4 @@ pytest
 psycopg[binary]
 streamlit
 requests
+mlxtend
