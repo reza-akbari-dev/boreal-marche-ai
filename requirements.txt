@@ -16,3 +16,4 @@ streamlit
 requests
 mlxtend
 mlflow
+optuna
