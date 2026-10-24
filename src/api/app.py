@@ -708,14 +708,4 @@ def root():
         service="Boréal Marché API"
     )
 
-# ---------------------------------------------------------
-# ROOT
-# ---------------------------------------------------------
 
-@app.get("/")
-def root():
-    return {
-        "status": "ok",
-        "service":
-            "Boréal Marché API"
-    }
