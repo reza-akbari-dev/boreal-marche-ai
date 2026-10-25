@@ -68,5 +68,13 @@
     "sklearn_version": "1.9.1",
     "artifact_format": "joblib",
     "preprocessing_inside_artifact": true,
-    "notes": "The artifact contains preprocessing, the tuned Gradient Boosting model, and sigmoid probability calibration. The protected final test set was not used for model fitting, calibration, or threshold selection."
+    "notes": "The artifact contains preprocessing, the tuned Gradient Boosting model, and sigmoid probability calibration. The protected final test set was not used for model fitting, calibration, or threshold selection.",
+    "prediction_reference": {
+        "cutoff_date": "2011-03-01 00:00:00",
+        "rows": 4512,
+        "mean": 0.3512855888507276,
+        "std": 0.23700440850821813,
+        "min": 0.03754402502927184,
+        "max": 0.9652126753221792
+    }
 }

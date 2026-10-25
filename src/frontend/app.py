@@ -6,7 +6,7 @@ import streamlit as st
 
 API_URL = os.getenv(
     "API_URL",
-    "http://127.0.0.1:8001"
+    "http://127.0.0.1:8010"
 )
 
 
@@ -254,14 +254,90 @@ with tab4:
                 f"{result['retention_offer_rate']:.1%}"
             )
 
+            st.divider()
+
+            st.subheader("API Performance")
+
+            st.divider()
+
+            st.subheader("Prediction Drift")
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.metric(
+                    "Reference mean",
+                    f"{result['prediction_reference_mean']:.1%}"
+                )
+
+                st.metric(
+                    "Current mean",
+                    f"{result['prediction_current_mean']:.1%}"
+                )
+
+            with col2:
+                st.metric(
+                    "Prediction drift",
+                    f"{result['prediction_drift']:.3f}"
+                )
+
+                drift_status = result[
+                    "prediction_drift_status"
+                ]
+
+                if drift_status == "green":
+                    st.success(
+                        "Prediction drift: GREEN"
+                    )
+                elif drift_status == "yellow":
+                    st.warning(
+                        "Prediction drift: YELLOW"
+                    )
+                else:
+                    st.error(
+                        "Prediction drift: RED"
+                    )
+
+            col1, col2 = st.columns(2)
+
+            with col1:
+                st.metric(
+                    "Total requests",
+                    result["total_requests"]
+                )
+
+                st.metric(
+                    "Average latency",
+                    f"{result['average_latency_ms']:.2f} ms"
+                )
+
+            with col2:
+                st.metric(
+                    "P95 latency",
+                    f"{result['p95_latency_ms']:.2f} ms"
+                )
+
+                st.metric(
+                    "Error rate",
+                    f"{result['error_rate']:.1%}"
+                )
+
             status = result["status"]
 
+            st.divider()
+
             if status == "green":
-                st.success("System status: GREEN")
+                st.success(
+                    "System status: GREEN"
+                )
             elif status == "yellow":
-                st.warning("System status: YELLOW")
+                st.warning(
+                    "System status: YELLOW"
+                )
             else:
-                st.error("System status: RED")
+                st.error(
+                    "System status: RED"
+                )
 
         else:
             st.error(
@@ -273,6 +349,95 @@ with tab4:
             "Monitoring API is currently unavailable."
         )
 
+    st.divider()
+
+    st.subheader("Feature Drift")
+
+    feature_drift_status = result[
+        "feature_drift_status"
+    ]
+
+    current_rows = result[
+        "feature_drift_current_rows"
+    ]
+
+    minimum_required = result[
+        "feature_drift_minimum_required"
+    ]
+    
+    if feature_drift_status == "insufficient_data":
+        st.warning(
+            f"Feature drift needs more traffic. "
+            f"Current rows: {current_rows} / "
+            f"{minimum_required} required."
+        )
+    else:
+        st.success(
+        "Feature drift monitoring is active."
+    )
+
+    feature_results = result[
+        "feature_drift_features"
+    ]
+
+    if feature_results:
+        drift_table = []
+
+        for item in feature_results:
+            drift_table.append(
+                {
+                    "Feature":
+                        item["feature"],
+                    "PSI":
+                        round(
+                            item["psi"],
+                            3
+                        ),
+                    "KS":
+                        round(
+                            item["ks_statistic"],
+                            3
+                        ),
+                    "KS p-value":
+                        round(
+                            item["ks_pvalue"],
+                            4
+                        ),
+                    "Status":
+                        item["status"].upper()
+                }
+            )
+
+        st.dataframe(
+            drift_table,
+            use_container_width=True,
+            hide_index=True
+        )
+    st.divider()
+
+    st.subheader("Recommendation Monitoring")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "Recommendation requests",
+            result[
+                "total_recommendation_requests"
+            ]
+        )
+
+    with col2:
+        st.metric(
+            "Rule fire rate",
+            f"{result['recommendation_rule_fire_rate']:.1%}"
+        )
+
+    with col3:
+        st.metric(
+            "Avg recommendations",
+            f"{result['average_recommendation_count']:.2f}"
+        )
 with tab5:
     st.subheader("About Boréal Marché")
 
@@ -333,3 +498,4 @@ with tab5:
         - `docs/governance.md`
         """
     )
+

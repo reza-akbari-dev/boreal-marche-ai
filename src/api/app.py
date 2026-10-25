@@ -9,8 +9,18 @@ from pydantic import BaseModel, ConfigDict
 from contextlib import asynccontextmanager
 from src.api.prediction_log import (
     get_prediction_summary,
+    get_request_summary,
     init_prediction_db,
-    log_prediction
+    log_api_request,
+    log_prediction,
+    log_recommendation_event,
+    get_recommendation_summary
+)
+import time
+
+from fastapi import Request
+from src.monitoring.feature_drift import (
+    calculate_feature_drift
 )
 
 # ---------------------------------------------------------
@@ -56,6 +66,7 @@ RULES_PATH = Path(
 retention_model: Any = None
 MODEL_FEATURES: list[str] = []
 RETENTION_THRESHOLD: float = 0.0
+PREDICTION_REFERENCE_MEAN: float = 0.0
 
 customer_features = pd.DataFrame()
 recommendation_rules: list[
@@ -75,6 +86,7 @@ async def lifespan(app: FastAPI):
     global RETENTION_THRESHOLD
     global customer_features
     global recommendation_rules
+    global PREDICTION_REFERENCE_MEAN
 
     # Load retention model
     retention_model = joblib.load(
@@ -99,6 +111,12 @@ async def lifespan(app: FastAPI):
         model_metadata[
             "business_threshold"
         ]
+    )
+
+    PREDICTION_REFERENCE_MEAN = float(
+        model_metadata[
+            "prediction_reference"
+        ]["mean"]
     )
 
     # Load customer features
@@ -141,6 +159,38 @@ app = FastAPI(
     lifespan=lifespan
 )
 
+@app.middleware("http")
+async def log_requests(
+    request: Request,
+    call_next
+):
+    start_time = time.perf_counter()
+
+    try:
+        response = await call_next(
+            request
+        )
+
+        status_code = response.status_code
+
+        return response
+
+    except Exception:
+        status_code = 500
+        raise
+
+    finally:
+        latency_ms = (
+            time.perf_counter()
+            - start_time
+        ) * 1000
+
+        log_api_request(
+            method=request.method,
+            path=request.url.path,
+            status_code=status_code,
+            latency_ms=latency_ms
+        )
 # ---------------------------------------------------------
 # PYDANTIC REQUEST / RESPONSE MODELS
 # ---------------------------------------------------------
@@ -241,13 +291,40 @@ class RootResponse(APIModel):
     status: str
     service: str
 
+class FeatureDriftItem(APIModel):
+    feature: str
+    psi: float
+    ks_statistic: float
+    ks_pvalue: float
+    status: str
 
 class MonitoringResponse(APIModel):
     total_predictions: int
     average_return_probability: float
     average_at_risk_probability: float
     retention_offer_rate: float
+
+    total_requests: int
+    average_latency_ms: float
+    p95_latency_ms: float
+    error_rate: float
+
+    prediction_reference_mean: float
+    prediction_current_mean: float
+    prediction_drift: float
+    prediction_drift_status: str
+
+    feature_drift_status: str
+    feature_drift_current_rows: int
+    feature_drift_minimum_required: int
+    feature_drift_features: list[FeatureDriftItem]
+
+    total_recommendation_requests: int
+    recommendation_rule_fire_rate: float
+    average_recommendation_count: float
+
     status: str
+
 # ---------------------------------------------------------
 # RETENTION / PREDICTION HELPER
 # ---------------------------------------------------------
@@ -304,12 +381,13 @@ def predict_retention_for_customer(
         <= RETENTION_THRESHOLD
     )
     log_prediction(
-    customer_id=customer_id,
-    return_probability=return_probability,
-    at_risk_probability=at_risk_probability,
-    threshold=RETENTION_THRESHOLD,
-    recommend_retention_offer=
-        recommend_offer
+        customer_id=customer_id,
+        return_probability=return_probability,
+        at_risk_probability=at_risk_probability,
+        threshold=RETENTION_THRESHOLD,
+        recommend_retention_offer=
+            recommend_offer,
+        features=model_input.iloc[0].to_dict()
     )
     return RetentionResponse(
         customer_id=
@@ -517,7 +595,17 @@ def recommendations(
         top_k=
             request.top_k
     )
-
+    log_recommendation_event(
+        basket_size=len(
+            request.basket_codes
+        ),
+        rule_fired=bool(
+            results
+        ),
+        recommendation_count=len(
+            results
+        )
+    )
     if not results:
 
         return RecommendationResponse(
@@ -676,9 +764,29 @@ def metrics():
 )
 def monitoring():
 
-    summary = get_prediction_summary()
+    prediction_summary = get_prediction_summary()
+    request_summary = get_request_summary()
+    recommendation_summary = (
+        get_recommendation_summary()
+    )
+    feature_drift = calculate_feature_drift()
+    current_mean = prediction_summary[
+        "average_return_probability"
+    ]
 
-    offer_rate = summary[
+    prediction_drift = abs(
+        current_mean
+        - PREDICTION_REFERENCE_MEAN
+    )
+
+    if prediction_drift < 0.05:
+        prediction_drift_status = "green"
+    elif prediction_drift < 0.10:
+        prediction_drift_status = "yellow"
+    else:
+        prediction_drift_status = "red"
+
+    offer_rate = prediction_summary[
         "retention_offer_rate"
     ]
 
@@ -690,7 +798,36 @@ def monitoring():
         status = "red"
 
     return MonitoringResponse(
-        **summary,
+        **prediction_summary,
+        **request_summary,
+        **recommendation_summary,
+
+        prediction_reference_mean=
+            PREDICTION_REFERENCE_MEAN,
+
+        prediction_current_mean=
+            current_mean,
+
+        prediction_drift=
+            prediction_drift,
+
+        prediction_drift_status=
+            prediction_drift_status,
+
+        feature_drift_status=
+            feature_drift["status"],
+
+        feature_drift_current_rows=
+            feature_drift["current_rows"],
+
+        feature_drift_minimum_required=
+            feature_drift[
+                "minimum_required"
+            ],
+
+        feature_drift_features=
+            feature_drift["features"],
+
         status=status
     )
 
