@@ -63,6 +63,17 @@ def init_prediction_db():
 
             connection.execute(
                 """
+                CREATE TABLE IF NOT EXISTS prediction_outcomes (
+                    id SERIAL PRIMARY KEY,
+                    prediction_id INTEGER NOT NULL,
+                    observed_at_utc TEXT NOT NULL,
+                    actual_returned BOOLEAN NOT NULL
+                )
+                """
+            )
+
+            connection.execute(
+                """
                 ALTER TABLE predictions
                 ADD COLUMN IF NOT EXISTS
                 event_json JSONB
@@ -118,6 +129,17 @@ def init_prediction_db():
                 basket_size INTEGER NOT NULL,
                 rule_fired INTEGER NOT NULL,
                 recommendation_count INTEGER NOT NULL
+            )
+            """
+        )
+
+        connection.execute(
+            """
+            CREATE TABLE IF NOT EXISTS prediction_outcomes (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                prediction_id INTEGER NOT NULL,
+                observed_at_utc TEXT NOT NULL,
+                actual_returned INTEGER NOT NULL
             )
             """
         )
@@ -569,4 +591,74 @@ def get_recommendation_summary():
             float(row[1]),
         "average_recommendation_count":
             float(row[2])
+    }
+
+def get_delayed_accuracy_summary():
+    if DATABASE_URL:
+        with psycopg.connect(
+            DATABASE_URL
+        ) as connection:
+
+            rows = connection.execute(
+                """
+                SELECT
+                    p.return_probability,
+                    p.threshold,
+                    o.actual_returned
+                FROM predictions p
+                JOIN prediction_outcomes o
+                    ON p.id = o.prediction_id
+                """
+            ).fetchall()
+
+    else:
+        with sqlite3.connect(
+            DB_PATH
+        ) as connection:
+
+            rows = connection.execute(
+                """
+                SELECT
+                    p.return_probability,
+                    p.threshold,
+                    o.actual_returned
+                FROM predictions p
+                JOIN prediction_outcomes o
+                    ON p.id = o.prediction_id
+                """
+            ).fetchall()
+
+    if not rows:
+        return {
+            "observed_outcomes": 0,
+            "delayed_accuracy": None
+        }
+
+    correct = 0
+
+    for row in rows:
+        return_probability = float(
+            row[0]
+        )
+
+        threshold = float(
+            row[1]
+        )
+
+        actual_returned = bool(
+            row[2]
+        )
+
+        predicted_returned = (
+            return_probability > threshold
+        )
+
+        if predicted_returned == actual_returned:
+            correct += 1
+
+    return {
+        "observed_outcomes":
+            len(rows),
+        "delayed_accuracy":
+            correct / len(rows)
     }

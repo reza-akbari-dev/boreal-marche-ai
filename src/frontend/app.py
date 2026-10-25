@@ -234,6 +234,31 @@ with tab4:
         if response.ok:
             result = response.json()
 
+            st.divider()
+
+            st.subheader("Automated Alerts")
+
+            alert_count = result[
+                "alert_count"
+            ]
+
+            alerts = result[
+                "alerts"
+            ]
+
+            if alert_count == 0:
+                st.success(
+                    "No active monitoring alerts."
+                )
+            else:
+                st.error(
+                    f"{alert_count} active monitoring alert(s)."
+                )
+
+                for alert in alerts:
+                    st.write(
+                        f"- {alert}"
+                    )
             st.metric(
                 "Total predictions",
                 result["total_predictions"]
@@ -413,9 +438,68 @@ with tab4:
             use_container_width=True,
             hide_index=True
         )
+    ####
     st.divider()
 
     st.subheader("Recommendation Monitoring")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "Recommendation requests",
+            result[
+                "total_recommendation_requests"
+            ]
+        )
+
+    with col2:
+        st.metric(
+            "Rule fire rate",
+            f"{result['recommendation_rule_fire_rate']:.1%}"
+        )
+
+    with col3:
+        st.metric(
+            "Avg recommendations",
+            f"{result['average_recommendation_count']:.2f}"
+        )
+
+
+    st.divider()
+
+    st.subheader("Data Quality")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        st.metric(
+            "Missing value rate",
+            f"{result['data_quality_missing_rate']:.1%}"
+        )
+
+    with col2:
+        st.metric(
+            "Out-of-range rate",
+            f"{result['data_quality_out_of_range_rate']:.1%}"
+        )
+
+    quality_status = result[
+        "data_quality_status"
+    ]
+
+    if quality_status == "green":
+        st.success(
+            "Data quality status: GREEN"
+        )
+    elif quality_status == "yellow":
+        st.warning(
+            "Data quality status: YELLOW"
+        )
+    else:
+        st.error(
+            "Data quality status: RED"
+        )
 
     col1, col2, col3 = st.columns(3)
 

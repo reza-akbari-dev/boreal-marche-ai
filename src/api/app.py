@@ -4,17 +4,19 @@ from pathlib import Path
 from typing import Any, List, Literal
 import joblib
 import pandas as pd
+import os
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict
 from contextlib import asynccontextmanager
 from src.api.prediction_log import (
     get_prediction_summary,
     get_request_summary,
+    get_recommendation_summary,
+    get_delayed_accuracy_summary,
     init_prediction_db,
     log_api_request,
     log_prediction,
-    log_recommendation_event,
-    get_recommendation_summary
+    log_recommendation_event
 )
 import time
 
@@ -22,7 +24,9 @@ from fastapi import Request
 from src.monitoring.feature_drift import (
     calculate_feature_drift
 )
-
+from src.monitoring.data_quality import (
+    calculate_data_quality
+)
 # ---------------------------------------------------------
 # ASSISTANT IMPORT PATH
 # ---------------------------------------------------------
@@ -322,6 +326,18 @@ class MonitoringResponse(APIModel):
     total_recommendation_requests: int
     recommendation_rule_fire_rate: float
     average_recommendation_count: float
+
+    data_quality_status: str
+    data_quality_current_rows: int
+    data_quality_minimum_required: int
+    data_quality_missing_rate: float
+    data_quality_out_of_range_rate: float
+
+    observed_outcomes: int
+    delayed_accuracy: float | None
+
+    alerts: list[str]
+    alert_count: int
 
     status: str
 
@@ -735,7 +751,10 @@ def ready():
 def version():
     return VersionResponse(
         service="Boréal Marché API",
-        version=app.version
+        version=os.getenv(
+            "GIT_SHA",
+            app.version
+        )
     )
 
 
@@ -762,14 +781,33 @@ def metrics():
     "/monitoring",
     response_model=MonitoringResponse
 )
+
 def monitoring():
 
-    prediction_summary = get_prediction_summary()
-    request_summary = get_request_summary()
+    prediction_summary = (
+        get_prediction_summary()
+    )
+
+    request_summary = (
+        get_request_summary()
+    )
+
     recommendation_summary = (
         get_recommendation_summary()
     )
-    feature_drift = calculate_feature_drift()
+
+    delayed_accuracy_summary = (
+        get_delayed_accuracy_summary()
+    )
+
+    feature_drift = (
+        calculate_feature_drift()
+    )
+
+    data_quality = (
+        calculate_data_quality()
+    )
+
     current_mean = prediction_summary[
         "average_return_probability"
     ]
@@ -781,8 +819,10 @@ def monitoring():
 
     if prediction_drift < 0.05:
         prediction_drift_status = "green"
+
     elif prediction_drift < 0.10:
         prediction_drift_status = "yellow"
+
     else:
         prediction_drift_status = "red"
 
@@ -792,15 +832,92 @@ def monitoring():
 
     if offer_rate < 0.60:
         status = "green"
+
     elif offer_rate < 0.80:
         status = "yellow"
+
     else:
         status = "red"
+
+    # -----------------------------------------------------
+    # AUTOMATED ALERTS
+    # -----------------------------------------------------
+
+    alerts = []
+
+    if prediction_drift_status == "red":
+        alerts.append(
+            "Prediction drift exceeded the red threshold."
+        )
+
+    elif prediction_drift_status == "yellow":
+        alerts.append(
+            "Prediction drift exceeded the yellow threshold."
+        )
+
+    if data_quality["status"] == "red":
+        alerts.append(
+            "Data quality exceeded the red threshold."
+        )
+
+    elif data_quality["status"] == "yellow":
+        alerts.append(
+            "Data quality exceeded the yellow threshold."
+        )
+
+    if feature_drift["status"] == "ok":
+
+        red_features = [
+            item["feature"]
+            for item in feature_drift["features"]
+            if item["status"] == "red"
+        ]
+
+        yellow_features = [
+            item["feature"]
+            for item in feature_drift["features"]
+            if item["status"] == "yellow"
+        ]
+
+        if red_features:
+            alerts.append(
+                "Feature drift RED: "
+                + ", ".join(
+                    red_features
+                )
+            )
+
+        elif yellow_features:
+            alerts.append(
+                "Feature drift YELLOW: "
+                + ", ".join(
+                    yellow_features
+                )
+            )
+
+    if request_summary[
+        "error_rate"
+    ] >= 0.05:
+        alerts.append(
+            "API error rate is at or above 5%."
+        )
+
+    if request_summary[
+        "p95_latency_ms"
+    ] >= 1000:
+        alerts.append(
+            "API P95 latency is at or above 1000 ms."
+        )
+
+    # -----------------------------------------------------
+    # RESPONSE
+    # -----------------------------------------------------
 
     return MonitoringResponse(
         **prediction_summary,
         **request_summary,
         **recommendation_summary,
+        **delayed_accuracy_summary,
 
         prediction_reference_mean=
             PREDICTION_REFERENCE_MEAN,
@@ -818,7 +935,9 @@ def monitoring():
             feature_drift["status"],
 
         feature_drift_current_rows=
-            feature_drift["current_rows"],
+            feature_drift[
+                "current_rows"
+            ],
 
         feature_drift_minimum_required=
             feature_drift[
@@ -826,7 +945,38 @@ def monitoring():
             ],
 
         feature_drift_features=
-            feature_drift["features"],
+            feature_drift[
+                "features"
+            ],
+
+        data_quality_status=
+            data_quality["status"],
+
+        data_quality_current_rows=
+            data_quality[
+                "current_rows"
+            ],
+
+        data_quality_minimum_required=
+            data_quality[
+                "minimum_required"
+            ],
+
+        data_quality_missing_rate=
+            data_quality[
+                "missing_rate"
+            ],
+
+        data_quality_out_of_range_rate=
+            data_quality[
+                "out_of_range_rate"
+            ],
+
+        alerts=alerts,
+
+        alert_count=len(
+            alerts
+        ),
 
         status=status
     )
