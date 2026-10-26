@@ -60,11 +60,10 @@ jobs:
             --primary-container "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG,containerPort=8000,environment=[{name=GIT_SHA,value=$IMAGE_TAG}]" \
             --region "$AWS_REGION"
 
-      - name: Wait for ECS service
+      - name: Wait for ECS Express deployment
         run: |
-          aws ecs wait services-stable \
-            --cluster default \
-            --services oreal-marche-api \
+          aws ecs monitor-express-gateway-service \
+            --service-arn "$ECS_SERVICE_ARN" \
             --region "$AWS_REGION"
 
       - name: Smoke test health
