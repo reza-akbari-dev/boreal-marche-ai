@@ -118,9 +118,15 @@ async def lifespan(app: FastAPI):
     )
 
     PREDICTION_REFERENCE_MEAN = float(
-        model_metadata[
-            "prediction_reference"
-        ]["mean"]
+        model_metadata
+        .get(
+            "prediction_reference",
+            {}
+        )
+        .get(
+            "mean",
+            0.0
+        )
     )
 
     # Load customer features
