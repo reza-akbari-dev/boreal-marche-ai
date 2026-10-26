@@ -12,9 +12,11 @@ permissions:
 env:
   AWS_REGION: us-east-1
   ECR_REPOSITORY: boreal-marche-api
+  ECS_SERVICE_ARN: arn:aws:ecs:us-east-1:835780011002:service/default/oreal-marche-api
+  APP_URL: https://or-d2b2106c26a84fbf9e5e76dc239ec1e9.ecs.us-east-1.on.aws
 
 jobs:
-  build-and-push:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
@@ -47,6 +49,41 @@ jobs:
             -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG \
             .
 
-      - name: Show pushed image
+      - name: Deploy to ECS Express Mode
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
         run: |
-          echo "${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}"
+          aws ecs update-express-gateway-service \
+            --service-arn "$ECS_SERVICE_ARN" \
+            --health-check-path "/health" \
+            --primary-container "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG,containerPort=8000,environment=[{name=GIT_SHA,value=$IMAGE_TAG}]" \
+            --region "$AWS_REGION"
+
+      - name: Wait for ECS service
+        run: |
+          aws ecs wait services-stable \
+            --cluster default \
+            --services oreal-marche-api \
+            --region "$AWS_REGION"
+
+      - name: Smoke test health
+        run: |
+          curl --fail --retry 10 --retry-delay 10 \
+            "$APP_URL/health"
+
+      - name: Smoke test deployed version
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: |
+          ACTUAL_SHA=$(curl -s --fail "$APP_URL/version" | python -c "import sys,json; print(json.load(sys.stdin)['version'])")
+
+          echo "Expected SHA: $EXPECTED_SHA"
+          echo "Actual SHA:   $ACTUAL_SHA"
+
+          if [ "$ACTUAL_SHA" != "$EXPECTED_SHA" ]; then
+            echo "Smoke test failed."
+            exit 1
+          fi
+
+          echo "Smoke test passed."
