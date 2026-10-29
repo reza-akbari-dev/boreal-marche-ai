@@ -25,3 +25,5 @@ mlflow.db
 
 .coverage
 data/logs/
+
+models/sagemaker/model.joblib

@@ -1,0 +1,13 @@
+{
+  "test_pr_auc": 0.7725758138770213,
+  "final_test_cutoff": "2011-09-10 12:50:00",
+  "training_rows": 19642,
+  "test_rows": 5256,
+  "parameters": {
+    "n_estimators": 113,
+    "learning_rate": 0.07362749272194012,
+    "max_depth": 2,
+    "min_samples_split": 20,
+    "min_samples_leaf": 9
+  }
+}
