@@ -1,0 +1,456 @@
+{
+  "threshold": 0.51,
+  "test_rows": 5256,
+  "overall": {
+    "recall": 0.3932,
+    "precision": 0.831,
+    "selection_rate": 0.2061
+  },
+  "region": [
+    {
+      "group": "Australia",
+      "rows": 14,
+      "recall": 0.3333,
+      "precision": 1.0,
+      "selection_rate": 0.1429,
+      "recall_gap": 0.0599,
+      "flagged": true
+    },
+    {
+      "group": "Austria",
+      "rows": 11,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Bahrain",
+      "rows": 2,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Belgium",
+      "rows": 27,
+      "recall": 0.5625,
+      "precision": 0.8182,
+      "selection_rate": 0.4074,
+      "recall_gap": -0.1693,
+      "flagged": false
+    },
+    {
+      "group": "Brazil",
+      "rows": 2,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Canada",
+      "rows": 5,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.2,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Channel Islands",
+      "rows": 13,
+      "recall": 0.25,
+      "precision": 0.5,
+      "selection_rate": 0.1538,
+      "recall_gap": 0.1432,
+      "flagged": true
+    },
+    {
+      "group": "Cyprus",
+      "rows": 9,
+      "recall": 0.25,
+      "precision": 1.0,
+      "selection_rate": 0.1111,
+      "recall_gap": 0.1432,
+      "flagged": true
+    },
+    {
+      "group": "Czech Republic",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Denmark",
+      "rows": 8,
+      "recall": 0.2857,
+      "precision": 1.0,
+      "selection_rate": 0.25,
+      "recall_gap": 0.1075,
+      "flagged": true
+    },
+    {
+      "group": "EIRE",
+      "rows": 3,
+      "recall": 1.0,
+      "precision": 0.6667,
+      "selection_rate": 1.0,
+      "recall_gap": -0.6068,
+      "flagged": false
+    },
+    {
+      "group": "European Community",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Finland",
+      "rows": 10,
+      "recall": 0.2857,
+      "precision": 1.0,
+      "selection_rate": 0.2,
+      "recall_gap": 0.1075,
+      "flagged": true
+    },
+    {
+      "group": "France",
+      "rows": 76,
+      "recall": 0.6364,
+      "precision": 0.8485,
+      "selection_rate": 0.4342,
+      "recall_gap": -0.2432,
+      "flagged": false
+    },
+    {
+      "group": "Germany",
+      "rows": 92,
+      "recall": 0.5273,
+      "precision": 0.8788,
+      "selection_rate": 0.3587,
+      "recall_gap": -0.1341,
+      "flagged": false
+    },
+    {
+      "group": "Greece",
+      "rows": 4,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Iceland",
+      "rows": 1,
+      "recall": 1.0,
+      "precision": 1.0,
+      "selection_rate": 1.0,
+      "recall_gap": -0.6068,
+      "flagged": false
+    },
+    {
+      "group": "Israel",
+      "rows": 3,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Italy",
+      "rows": 14,
+      "recall": 0.2857,
+      "precision": 1.0,
+      "selection_rate": 0.1429,
+      "recall_gap": 0.1075,
+      "flagged": true
+    },
+    {
+      "group": "Japan",
+      "rows": 8,
+      "recall": 0.5,
+      "precision": 1.0,
+      "selection_rate": 0.125,
+      "recall_gap": -0.1068,
+      "flagged": false
+    },
+    {
+      "group": "Korea",
+      "rows": 2,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Lebanon",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Lithuania",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Malta",
+      "rows": 2,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Netherlands",
+      "rows": 22,
+      "recall": 0.3333,
+      "precision": 1.0,
+      "selection_rate": 0.0909,
+      "recall_gap": 0.0599,
+      "flagged": true
+    },
+    {
+      "group": "Nigeria",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Norway",
+      "rows": 10,
+      "recall": 0.3333,
+      "precision": 1.0,
+      "selection_rate": 0.2,
+      "recall_gap": 0.0599,
+      "flagged": true
+    },
+    {
+      "group": "Poland",
+      "rows": 6,
+      "recall": 1.0,
+      "precision": 1.0,
+      "selection_rate": 0.3333,
+      "recall_gap": -0.6068,
+      "flagged": false
+    },
+    {
+      "group": "Portugal",
+      "rows": 19,
+      "recall": 0.375,
+      "precision": 0.75,
+      "selection_rate": 0.2105,
+      "recall_gap": 0.0182,
+      "flagged": false
+    },
+    {
+      "group": "RSA",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Saudi Arabia",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Singapore",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "Spain",
+      "rows": 30,
+      "recall": 0.2,
+      "precision": 0.75,
+      "selection_rate": 0.1333,
+      "recall_gap": 0.1932,
+      "flagged": true
+    },
+    {
+      "group": "Sweden",
+      "rows": 19,
+      "recall": 0.6,
+      "precision": 1.0,
+      "selection_rate": 0.1579,
+      "recall_gap": -0.2068,
+      "flagged": false
+    },
+    {
+      "group": "Switzerland",
+      "rows": 20,
+      "recall": 0.3,
+      "precision": 0.6,
+      "selection_rate": 0.25,
+      "recall_gap": 0.0932,
+      "flagged": true
+    },
+    {
+      "group": "Thailand",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "USA",
+      "rows": 5,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "United Arab Emirates",
+      "rows": 4,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "United Kingdom",
+      "rows": 4799,
+      "recall": 0.3865,
+      "precision": 0.8294,
+      "selection_rate": 0.2015,
+      "recall_gap": 0.0067,
+      "flagged": false
+    },
+    {
+      "group": "Unspecified",
+      "rows": 6,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    },
+    {
+      "group": "West Indies",
+      "rows": 1,
+      "recall": 0.0,
+      "precision": 0.0,
+      "selection_rate": 0.0,
+      "recall_gap": 0.3932,
+      "flagged": true
+    }
+  ],
+  "tenure_band": [
+    {
+      "group": "0-90 days",
+      "rows": 305,
+      "recall": 0.1737,
+      "precision": 0.7838,
+      "selection_rate": 0.1213,
+      "recall_gap": 0.2195,
+      "flagged": true
+    },
+    {
+      "group": "91-180 days",
+      "rows": 370,
+      "recall": 0.3782,
+      "precision": 0.7284,
+      "selection_rate": 0.2189,
+      "recall_gap": 0.015,
+      "flagged": false
+    },
+    {
+      "group": "181-365 days",
+      "rows": 1240,
+      "recall": 0.2459,
+      "precision": 0.8511,
+      "selection_rate": 0.1137,
+      "recall_gap": 0.1473,
+      "flagged": true
+    },
+    {
+      "group": "365+ days",
+      "rows": 3341,
+      "recall": 0.4682,
+      "precision": 0.8398,
+      "selection_rate": 0.2466,
+      "recall_gap": -0.075,
+      "flagged": false
+    }
+  ],
+  "spend_quartile": [
+    {
+      "group": "Q1",
+      "rows": 1314,
+      "recall": 0.0075,
+      "precision": 0.6667,
+      "selection_rate": 0.0023,
+      "recall_gap": 0.3857,
+      "flagged": true
+    },
+    {
+      "group": "Q2",
+      "rows": 1314,
+      "recall": 0.0339,
+      "precision": 0.5172,
+      "selection_rate": 0.0221,
+      "recall_gap": 0.3593,
+      "flagged": true
+    },
+    {
+      "group": "Q3",
+      "rows": 1314,
+      "recall": 0.279,
+      "precision": 0.7249,
+      "selection_rate": 0.1743,
+      "recall_gap": 0.1142,
+      "flagged": true
+    },
+    {
+      "group": "Q4",
+      "rows": 1314,
+      "recall": 0.7287,
+      "precision": 0.8723,
+      "selection_rate": 0.6256,
+      "recall_gap": -0.3355,
+      "flagged": false
+    }
+  ]
+}

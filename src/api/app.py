@@ -5,6 +5,7 @@ from typing import Any, List, Literal
 import joblib
 import pandas as pd
 import os
+import boto3
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, ConfigDict
 from contextlib import asynccontextmanager
@@ -27,6 +28,7 @@ from src.monitoring.feature_drift import (
 from src.monitoring.data_quality import (
     calculate_data_quality
 )
+from fastapi.responses import StreamingResponse
 # ---------------------------------------------------------
 # ASSISTANT IMPORT PATH
 # ---------------------------------------------------------
@@ -62,6 +64,26 @@ FEATURES_PATH = Path(
 
 RULES_PATH = Path(
     "data/gold/recommendations/association_rules.json"
+)
+
+MODEL_BACKEND = os.getenv(
+    "MODEL_BACKEND",
+    "local"
+)
+
+SAGEMAKER_ENDPOINT_NAME = os.getenv(
+    "SAGEMAKER_ENDPOINT_NAME",
+    "boreal-marche-retention"
+)
+
+AWS_REGION = os.getenv(
+    "AWS_REGION",
+    "ca-central-1"
+)
+
+sagemaker_runtime = boto3.client(
+    "sagemaker-runtime",
+    region_name=AWS_REGION
 )
 # ---------------------------------------------------------
 # APPLICATION STATE
@@ -228,6 +250,19 @@ class PredictBatchResponse(APIModel):
         RetentionResponse
     ]
 
+class WhatIfRequest(APIModel):
+    customer_id: str
+    recency: float
+
+
+class WhatIfResponse(APIModel):
+    customer_id: str
+    original_recency: float
+    what_if_recency: float
+    return_probability: float
+    at_risk_probability: float
+    threshold: float
+    recommend_retention_offer: bool
 
 class RecommendationRequest(APIModel):
     basket_codes: List[str]
@@ -270,6 +305,21 @@ class ChatResponse(APIModel):
         AssistantCitation
     ]
     refused: bool
+
+class ChatStreamEvent(APIModel):
+    event: Literal[
+        "chunk",
+        "done",
+        "error"
+    ]
+    text: str = ""
+    provider: str | None = None
+    language: str | None = None
+    tool_used: str | None = None
+    citations: List[
+        AssistantCitation
+    ] = []
+    refused: bool = False
 
 class MetricsResponse(APIModel):
     total_customers: int
@@ -386,11 +436,10 @@ def predict_retention_for_customer(
         MODEL_FEATURES
     ]
 
-    return_probability = float(
-        retention_model
-        .predict_proba(
+    return_probability = (
+        predict_return_probability(
             model_input
-        )[0, 1]
+        )
     )
 
     at_risk_probability = (
@@ -428,7 +477,40 @@ def predict_retention_for_customer(
             recommend_offer
     )
 
+def predict_return_probability(
+    model_input: pd.DataFrame
+) -> float:
 
+    if MODEL_BACKEND == "local":
+        return float(
+            retention_model.predict_proba(
+                model_input
+            )[0, 1]
+        )
+
+    payload = {
+        "instances":
+            model_input.to_dict(
+                orient="records"
+            )
+    }
+
+    response = sagemaker_runtime.invoke_endpoint(
+        EndpointName=SAGEMAKER_ENDPOINT_NAME,
+        ContentType="application/json",
+        Accept="application/json",
+        Body=json.dumps(payload),
+    )
+
+    result = json.loads(
+        response["Body"]
+        .read()
+        .decode("utf-8")
+    )
+
+    return float(
+        result["probabilities"][0]
+    )
 # ---------------------------------------------------------
 # PREDICTION ENDPOINTS
 # ---------------------------------------------------------
@@ -477,7 +559,83 @@ def predict_batch(
         predictions=predictions
     )
 
+@app.post(
+    "/predict/what-if",
+    response_model=WhatIfResponse
+)
+def predict_what_if(
+    request: WhatIfRequest
+):
+    customer_id = str(
+        request.customer_id
+    ).strip()
 
+    matches = customer_features[
+        customer_features[
+            "Customer ID"
+        ]
+        .astype(str)
+        .str.replace(
+            ".0",
+            "",
+            regex=False
+        )
+        == customer_id
+    ]
+
+    if matches.empty:
+        raise HTTPException(
+            status_code=404,
+            detail="Customer not found."
+        )
+
+    row = matches.iloc[
+        [-1]
+    ].copy()
+
+    original_recency = float(
+        row.iloc[0]["recency"]
+    )
+
+    row.loc[
+        row.index,
+        "recency"
+    ] = request.recency
+
+    model_input = row[
+        MODEL_FEATURES
+    ]
+
+    return_probability = (
+        predict_return_probability(
+            model_input
+        )
+    )
+
+    at_risk_probability = (
+        1.0 - return_probability
+    )
+
+    recommend_offer = (
+        return_probability
+        <= RETENTION_THRESHOLD
+    )
+
+    return WhatIfResponse(
+        customer_id=customer_id,
+        original_recency=
+            original_recency,
+        what_if_recency=
+            request.recency,
+        return_probability=
+            return_probability,
+        at_risk_probability=
+            at_risk_probability,
+        threshold=
+            RETENTION_THRESHOLD,
+        recommend_retention_offer=
+            recommend_offer
+    )
 # ---------------------------------------------------------
 # RECOMMENDATION LOGIC
 # ---------------------------------------------------------
@@ -700,6 +858,64 @@ def chat(
             detail=str(error)
         )
 
+@app.post(
+    "/chat/stream"
+)
+def chat_stream(
+    request: ChatRequest
+):
+    def generate():
+        try:
+            provider = get_provider(
+                request.provider
+            )
+
+            result = provider.answer(
+                request.question
+            )
+
+            words = result.answer.split()
+
+            for word in words:
+                event = ChatStreamEvent(
+                    event="chunk",
+                    text=word + " "
+                )
+
+                yield (
+                    event.model_dump_json()
+                    + "\n"
+                )
+
+            done_event = ChatStreamEvent(
+                event="done",
+                provider=result.provider,
+                language=result.language,
+                tool_used=result.tool_used,
+                citations=result.citations,
+                refused=result.refused
+            )
+
+            yield (
+                done_event.model_dump_json()
+                + "\n"
+            )
+
+        except Exception as error:
+            error_event = ChatStreamEvent(
+                event="error",
+                text=str(error)
+            )
+
+            yield (
+                error_event.model_dump_json()
+                + "\n"
+            )
+
+    return StreamingResponse(
+        generate(),
+        media_type="application/x-ndjson"
+    )
 
 # ---------------------------------------------------------
 # HEALTH / READINESS / VERSION
