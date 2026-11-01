@@ -16,4 +16,5 @@ streamlit
 requests
 mlxtend
 mlflow
-optuna
+optuna 
+boto3

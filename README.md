@@ -1,87 +1,127 @@
-## SageMaker Training and Deployment
+# Boréal Marché — Customer Intelligence Platform
 
-The Boréal Marché retention model was trained locally and prepared for deployment with Amazon SageMaker.
+Boréal Marché is an end-to-end AI customer intelligence platform developed as part of the Vanier College AI Development Project.
 
-### Local Training
+The project combines:
 
-The training script is located at:
+- customer retention prediction;
+- product recommendations;
+- a grounded customer assistant;
+- FastAPI serving;
+- Streamlit frontend;
+- production monitoring;
+- CI/CD;
+- automated retraining;
+- AWS ECS deployment;
+- Amazon SageMaker training and deployment preparation.
 
-`src/models/sagemaker_train.py`
+---
 
-The model uses a `GradientBoostingClassifier` with the following tuned hyperparameters:
+## 1. Project Overview
+
+The system contains three main AI capabilities.
+
+### Customer Retention Prediction
+
+A Gradient Boosting model estimates the probability that a customer will return.
+
+The API provides:
+
+- return probability;
+- at-risk probability;
+- business decision threshold;
+- retention-offer recommendation.
+
+### Product Recommendations
+
+Association rules are used to recommend products based on items already present in a customer's basket.
+
+The recommendation service reports:
+
+- recommended products;
+- confidence;
+- lift;
+- recommendation strategy.
+
+### Customer Assistant
+
+The assistant provides grounded answers using project policy documents.
+
+Supported providers include:
+
+- rule-based baseline;
+- OpenAI;
+- Ollama.
+
+The assistant supports English and French interaction.
+
+---
+
+## 2. Dataset
+
+The project uses the public UCI Online Retail II dataset.
+
+The dataset was re-skinned as Boréal Marché for this educational capstone project.
+
+Original raw dataset:
+
+`1,067,371` rows
+
+Main cleaning rules:
+
+1. Remove cancelled invoices.
+2. Remove non-positive quantities.
+3. Remove non-positive prices.
+4. Remove rows with missing Customer ID.
+
+Customer-level temporal features are stored in:
+
+`data/gold/customer_features_temporal.parquet`
+
+---
+
+## 3. Retention Model
+
+The final retention model is a:
+
+`GradientBoostingClassifier`
+
+Selected hyperparameters:
 
 - `n_estimators = 113`
 - `learning_rate = 0.07362749272194012`
 - `max_depth = 2`
 - `min_samples_split = 20`
 - `min_samples_leaf = 9`
+- `random_state = 42`
 
-The local training run produced:
+Final evaluation metrics:
 
-- Test PR-AUC: `0.7725758138770213`
-- Training rows: `19,642`
-- Test rows: `5,256`
-- Final test cutoff: `2011-09-10 12:50:00`
+- PR-AUC: `0.7594`
+- ROC-AUC: `0.7800`
+- Brier score: `0.2010`
+- Recall at top 10%: `0.2123`
 
-The trained model is saved locally as:
+Business threshold:
 
-`models/sagemaker/model.joblib`
+`0.51`
 
-Training metadata is saved as:
+Final model:
 
-`models/sagemaker/training_metadata.json`
+`models/retention_model.joblib`
 
-### SageMaker Training Data
+Metadata:
 
-The training dataset is stored in Amazon S3:
+`models/retention_model_metadata.json`
 
-`customer_features_temporal.parquet`
+---
 
-S3 training prefix:
+## 4. API
 
-`s3://boreal-marche-sagemaker-835780011002/train/`
+The backend is implemented with FastAPI.
 
-AWS Region:
+Run locally:
 
-`ca-central-1`
-
-### SageMaker Training
-
-The SageMaker training launcher is:
-
-`scripts/run_sagemaker_training.py`
-
-It uses:
-
-- SageMaker Scikit-Learn container
-- Framework version `1.4-2`
-- Instance type `ml.m5.large`
-- Region `ca-central-1`
-
-The SageMaker training job is currently waiting for an AWS service quota increase for `ml.m5.large` training job usage.
-
-### Inference and Deployment
-
-A custom SageMaker inference script is available at:
-
-`src/models/inference.py`
-
-The deployment script is:
-
-`scripts/deploy_sagemaker.py`
-
-The planned SageMaker endpoint name is:
-
-`boreal-marche-retention`
-
-The FastAPI application supports both local and SageMaker inference through the `MODEL_BACKEND` environment variable.
-
-Local inference:
-
-`MODEL_BACKEND=local`
-
-SageMaker inference:
-
-`MODEL_BACKEND=sagemaker`
-
-The `/predict` endpoint has been successfully tested locally with Customer ID `12346`.
+```bash
+uvicorn src.api.app:app --reload --port 8010
+```

@@ -10,7 +10,9 @@ The raw dataset originally contained:
 
 After cleaning, the silver dataset contained:
 
-`802,661` rows.
+After the documented cleaning rules, the cleaned dataset contained:
+
+`805,549` rows.
 
 The underlying dataset is the public UCI Online Retail II dataset.
 
