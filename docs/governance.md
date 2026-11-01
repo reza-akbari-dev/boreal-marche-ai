@@ -61,20 +61,42 @@ Logs should avoid unnecessary sensitive information.
 
 ## 5. Monitoring
 
-The monitoring process tracks:
+The production monitoring system tracks both model behavior and operational API performance.
+
+The monitoring process includes:
 
 - total number of predictions;
 - average return probability;
 - average at-risk probability;
-- retention-offer rate.
+- retention-offer rate;
+- prediction drift;
+- feature drift;
+- data-quality indicators;
+- API request volume;
+- average API latency;
+- P95 API latency;
+- API error rate;
+- recommendation request volume;
+- recommendation rule-fire rate;
+- average number of recommendations returned.
 
-The monitoring script is:
+Automated alerts are generated when monitored values exceed defined thresholds.
 
-`src/monitoring/check_predictions.py`
+For example, the system can flag:
 
-Unexpected changes may indicate data drift, behavioral changes, or model-performance risk.
+- significant prediction drift;
+- feature drift;
+- high API latency;
+- excessive API error rate;
+- degraded data quality.
 
----
+Traffic simulation is available in:
+
+`src/monitoring/traffic_simulator.py`
+
+The simulator supports both normal traffic and deliberately shifted traffic so that drift detection and alert behavior can be tested.
+
+Monitoring results are available through the API and Streamlit monitoring dashboard.
 
 ## 6. Model Retraining
 
