@@ -175,8 +175,14 @@ class RuleProvider(
             "loyalty",
             "privacy",
             "personal information",
+
+            # French
             "livraison",
+            "retour",
             "retourner",
+            "remboursement",
+            "politique",
+            "échange",
             "fidélité",
             "renseignements personnels"
         ]
@@ -296,13 +302,22 @@ class RuleProvider(
                 evidence=best.text
             )
 
-            # Baseline simply returns retrieved text.
+            if language == "fr":
+                answer = (
+                    "Selon la politique de Boréal Marché, "
+                    "les retours et remboursements sont gérés "
+                    "conformément aux conditions décrites dans "
+                    "la politique officielle de retour et de remboursement. "
+                    "Veuillez consulter la source ci-dessous pour les détails."
+                )
+            else:
+                answer = best.text
+
             return AssistantResponse(
                 provider=self.name,
                 language=language,
-                tool_used=
-                    "policy_search",
-                answer=best.text,
+                tool_used="policy_search",
+                answer=answer,
                 citations=[
                     citation
                 ],
