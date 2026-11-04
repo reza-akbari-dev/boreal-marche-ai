@@ -5,14 +5,10 @@ import requests
 import streamlit as st
 
 
-try:
-    API_URL = st.secrets["API_URL"]
-except Exception:
-    API_URL = os.getenv(
-        "API_URL",
-        "http://127.0.0.1:8010"
-    )
-st.write("DEBUG API_URL:", API_URL)
+API_URL = os.getenv(
+    "API_URL",
+    "https://or-d2b2106c26a84fbf9e5e76dc239ec1e9.ecs.us-east-1.on.aws"
+)
 
 st.set_page_config(
     page_title="Boréal Marché",
