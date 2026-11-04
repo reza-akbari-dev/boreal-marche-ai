@@ -12,7 +12,7 @@ except Exception:
         "API_URL",
         "http://127.0.0.1:8010"
     )
-
+st.write("DEBUG API_URL:", API_URL)
 
 st.set_page_config(
     page_title="Boréal Marché",
