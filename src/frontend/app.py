@@ -1216,25 +1216,31 @@ with tab4:
                 st.success(
                     "Data quality status: GREEN"
                     if language == "English"
-                    else
-                    "Qualité des données : VERTE"
+                    else "Qualité des données : VERTE"
                 )
 
             elif quality_status == "yellow":
                 st.warning(
                     "Data quality status: YELLOW"
                     if language == "English"
+                    else "Qualité des données : JAUNE"
+                )
+
+            elif quality_status == "insufficient_data":
+                st.warning(
+                    "Data quality needs more traffic before it can be evaluated."
+                    if language == "English"
                     else
-                    "Qualité des données : JAUNE"
+                    "La qualité des données nécessite davantage de trafic avant de pouvoir être évaluée."
                 )
 
             else:
                 st.error(
                     "Data quality status: RED"
                     if language == "English"
-                    else
-                    "Qualité des données : ROUGE"
+                    else "Qualité des données : ROUGE"
                 )
+
 
             # -------------------------------------------------
             # OVERALL STATUS

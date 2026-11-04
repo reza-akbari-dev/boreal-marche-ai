@@ -1052,14 +1052,6 @@ def monitoring():
         "retention_offer_rate"
     ]
 
-    if offer_rate < 0.60:
-        status = "green"
-
-    elif offer_rate < 0.80:
-        status = "yellow"
-
-    else:
-        status = "red"
 
     # -----------------------------------------------------
     # AUTOMATED ALERTS
@@ -1131,6 +1123,42 @@ def monitoring():
             "API P95 latency is at or above 1000 ms."
         )
 
+    # -----------------------------------------------------
+    # OVERALL SYSTEM STATUS
+    # -----------------------------------------------------
+
+    red_condition = (
+        prediction_drift_status == "red"
+        or data_quality["status"] == "red"
+        or any(
+            item["status"] == "red"
+            for item in feature_drift.get("features", [])
+        )
+        or request_summary["error_rate"] >= 0.05
+        or request_summary["p95_latency_ms"] >= 1000
+    )
+
+    yellow_condition = (
+        prediction_drift_status == "yellow"
+        or data_quality["status"] in {
+            "yellow",
+            "insufficient_data"
+        }
+        or feature_drift["status"] == "insufficient_data"
+        or any(
+            item["status"] == "yellow"
+            for item in feature_drift.get("features", [])
+        )
+    )
+
+    if red_condition:
+        status = "red"
+
+    elif yellow_condition:
+        status = "yellow"
+
+    else:
+        status = "green"
     # -----------------------------------------------------
     # RESPONSE
     # -----------------------------------------------------
