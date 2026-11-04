@@ -5,10 +5,13 @@ import requests
 import streamlit as st
 
 
-API_URL = os.getenv(
-    "API_URL",
-    "http://127.0.0.1:8010"
-)
+try:
+    API_URL = st.secrets["API_URL"]
+except Exception:
+    API_URL = os.getenv(
+        "API_URL",
+        "http://127.0.0.1:8010"
+    )
 
 
 st.set_page_config(
