@@ -53,11 +53,12 @@ jobs:
         env:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           IMAGE_TAG: ${{ github.sha }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           aws ecs update-express-gateway-service \
             --service-arn "$ECS_SERVICE_ARN" \
             --health-check-path "/health" \
-            --primary-container "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG,containerPort=8000,environment=[{name=GIT_SHA,value=$IMAGE_TAG}]" \
+            --primary-container "image=$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG,containerPort=8000,environment=[{name=GIT_SHA,value=$IMAGE_TAG},{name=OPENAI_API_KEY,value=$OPENAI_API_KEY}]" \
             --region "$AWS_REGION"
 
       - name: Wait for ECS Express deployment
