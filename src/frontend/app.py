@@ -13,10 +13,232 @@ API_URL = os.getenv(
 st.set_page_config(
     page_title="Boréal Marché",
     page_icon="🛒",
-    layout="centered"
+    layout="wide"
 )
 
-st.title("Boréal Marché Customer Intelligence")
+
+# ---------------------------------------------------------
+# VISUAL DESIGN SYSTEM
+# ---------------------------------------------------------
+
+st.markdown(
+    """
+    <style>
+    :root {
+        --bm-navy: #17324D;
+        --bm-teal: #0F766E;
+        --bm-teal-dark: #0B5F59;
+        --bm-sky: #EAF4F7;
+        --bm-mint: #EAF7F3;
+        --bm-coral: #E66A5C;
+        --bm-gold: #C9972B;
+        --bm-text: #203040;
+        --bm-muted: #667789;
+        --bm-border: #DCE6EC;
+        --bm-card: #FFFFFF;
+        --bm-bg: #F7FAFC;
+    }
+
+    /* Main page */
+    .stApp {
+        background:
+            radial-gradient(circle at top right, rgba(15,118,110,0.06), transparent 24rem),
+            linear-gradient(180deg, #FBFDFE 0%, var(--bm-bg) 100%);
+        color: var(--bm-text);
+    }
+
+    .block-container {
+        max-width: 1180px;
+        padding-top: 1.5rem;
+        padding-bottom: 3rem;
+    }
+
+    /* Hero */
+    .bm-hero {
+        padding: 1.55rem 1.75rem;
+        border: 1px solid var(--bm-border);
+        border-radius: 22px;
+        background:
+            linear-gradient(135deg, rgba(23,50,77,0.98), rgba(15,118,110,0.94));
+        box-shadow: 0 14px 40px rgba(23,50,77,0.14);
+        margin-bottom: 1.25rem;
+    }
+
+    .bm-hero-kicker {
+        display: inline-block;
+        font-size: 0.76rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #D9F4EF;
+        margin-bottom: 0.45rem;
+    }
+
+    .bm-hero-title {
+        font-size: clamp(2rem, 4vw, 3.15rem);
+        line-height: 1.05;
+        font-weight: 800;
+        color: #FFFFFF;
+        margin: 0;
+    }
+
+    .bm-hero-subtitle {
+        margin-top: 0.7rem;
+        color: #E9F5F3;
+        font-size: 1rem;
+        max-width: 760px;
+    }
+
+    /* Headings */
+    h1, h2, h3 {
+        color: var(--bm-navy);
+        letter-spacing: -0.02em;
+    }
+
+    h2, h3 {
+        margin-top: 0.7rem;
+    }
+
+    /* Tabs */
+    button[data-baseweb="tab"] {
+        background: transparent;
+        border-radius: 12px 12px 0 0;
+        padding: 0.65rem 0.9rem;
+        font-weight: 650;
+        color: var(--bm-muted);
+    }
+
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: var(--bm-teal);
+        background: rgba(15,118,110,0.08);
+    }
+
+    div[data-baseweb="tab-highlight"] {
+        background-color: var(--bm-teal) !important;
+        height: 3px !important;
+        border-radius: 3px;
+    }
+
+    /* Inputs */
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="textarea"] {
+        border-radius: 12px !important;
+        border-color: var(--bm-border) !important;
+        background: rgba(255,255,255,0.94) !important;
+    }
+
+    div[data-baseweb="input"] > div:focus-within,
+    div[data-baseweb="select"] > div:focus-within,
+    div[data-baseweb="textarea"]:focus-within {
+        border-color: var(--bm-teal) !important;
+        box-shadow: 0 0 0 3px rgba(15,118,110,0.10) !important;
+    }
+
+    /* Buttons */
+    .stButton > button {
+        border: none;
+        border-radius: 12px;
+        padding: 0.58rem 1.05rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        background: linear-gradient(135deg, var(--bm-teal), var(--bm-teal-dark));
+        box-shadow: 0 7px 18px rgba(15,118,110,0.18);
+        transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .stButton > button:hover {
+        color: #FFFFFF;
+        border: none;
+        transform: translateY(-1px);
+        box-shadow: 0 10px 24px rgba(15,118,110,0.24);
+    }
+
+    /* Metrics */
+    div[data-testid="stMetric"] {
+        background: var(--bm-card);
+        border: 1px solid var(--bm-border);
+        border-radius: 16px;
+        padding: 1rem 1.05rem;
+        box-shadow: 0 8px 24px rgba(23,50,77,0.06);
+        min-height: 108px;
+    }
+
+    div[data-testid="stMetricLabel"] {
+        color: var(--bm-muted);
+        font-weight: 600;
+    }
+
+    div[data-testid="stMetricValue"] {
+        color: var(--bm-navy);
+        font-weight: 800;
+    }
+
+    /* Alerts */
+    div[data-testid="stAlert"] {
+        border-radius: 14px;
+        border-width: 1px;
+        box-shadow: 0 6px 18px rgba(23,50,77,0.05);
+    }
+
+    /* Dataframes */
+    div[data-testid="stDataFrame"] {
+        border: 1px solid var(--bm-border);
+        border-radius: 14px;
+        overflow: hidden;
+        background: #FFFFFF;
+    }
+
+    /* Dividers */
+    hr {
+        border-color: var(--bm-border) !important;
+        margin-top: 1.6rem !important;
+        margin-bottom: 1.6rem !important;
+    }
+
+    /* Captions / secondary text */
+    .stCaptionContainer,
+    small {
+        color: var(--bm-muted) !important;
+    }
+
+    /* Small info card helper */
+    .bm-info-card {
+        border: 1px solid var(--bm-border);
+        border-left: 4px solid var(--bm-teal);
+        border-radius: 14px;
+        background: rgba(255,255,255,0.88);
+        padding: 0.95rem 1.1rem;
+        margin: 0.35rem 0 1rem 0;
+        box-shadow: 0 6px 18px rgba(23,50,77,0.05);
+    }
+
+    .bm-info-card strong {
+        color: var(--bm-navy);
+    }
+
+    /* Hide Streamlit chrome for a cleaner presentation */
+    #MainMenu {visibility: hidden;}
+    footer {visibility: hidden;}
+    </style>
+    """,
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    """
+    <div class="bm-hero">
+        <div class="bm-hero-kicker">AI • Retail Intelligence • MLOps</div>
+        <div class="bm-hero-title">Boréal Marché Customer Intelligence</div>
+        <div class="bm-hero-subtitle">
+            Retention prediction, product recommendations, grounded customer assistance,
+            and production monitoring in one bilingual platform.
+        </div>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
+
 
 language = st.selectbox(
     "Language / Langue",
@@ -313,11 +535,11 @@ t = TEXT[language]
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
-        t["retention"],
-        t["recommendations"],
-        t["assistant"],
-        t["monitoring"],
-        t["about"]
+        f"📊 {t['retention']}",
+        f"🛍️ {t['recommendations']}",
+        f"🤖 {t['assistant']}",
+        f"📈 {t['monitoring']}",
+        f"ℹ️ {t['about']}"
     ]
 )
 
@@ -391,7 +613,18 @@ digraph {
 
 with tab1:
     st.subheader(
-        t["retention_title"]
+        f"🎯 {t['retention_title']}"
+    )
+
+    st.markdown(
+        """
+        <div class="bm-info-card">
+            <strong>Retention intelligence:</strong>
+            estimate return probability, identify at-risk customers, and explore
+            a what-if recency scenario before taking action.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     customer_id = st.text_input(
@@ -532,7 +765,7 @@ with tab1:
     st.divider()
 
     st.subheader(
-        t["privacy_minimization"]
+        f"🔒 {t['privacy_minimization']}"
     )
 
     if language == "English":
@@ -570,7 +803,7 @@ with tab1:
         )
 
     st.subheader(
-        t["human_review"]
+        f"👤 {t['human_review']}"
     )
 
     if language == "English":
@@ -609,7 +842,18 @@ with tab1:
 
 with tab2:
     st.subheader(
-        t["recommendations_title"]
+        f"🛒 {t['recommendations_title']}"
+    )
+
+    st.markdown(
+        """
+        <div class="bm-info-card">
+            <strong>Basket intelligence:</strong>
+            discover products that are frequently purchased together using
+            association-rule evidence such as confidence and lift.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     if "basket_codes" not in st.session_state:
@@ -690,9 +934,14 @@ with tab2:
 
         if recommendations:
             for item in recommendations:
-                st.write(
-                    f"**{item['product_code']}** "
-                    f"- {item['product_name']}"
+                st.markdown(
+                    f"""
+                    <div class="bm-info-card">
+                        <strong>{item['product_code']}</strong>
+                        &nbsp;—&nbsp; {item['product_name']}
+                    </div>
+                    """,
+                    unsafe_allow_html=True
                 )
 
                 because_of = item.get(
@@ -742,7 +991,18 @@ with tab2:
 
 with tab3:
     st.subheader(
-        t["assistant_title"]
+        f"🤖 {t['assistant_title']}"
+    )
+
+    st.markdown(
+        """
+        <div class="bm-info-card">
+            <strong>Grounded customer support:</strong>
+            ask policy, retention, product, or recommendation questions using
+            Rule, OpenAI, or Ollama providers.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     default_question = (
@@ -855,7 +1115,18 @@ with tab3:
 
 with tab4:
     st.subheader(
-        t["monitoring_title"]
+        f"📈 {t['monitoring_title']}"
+    )
+
+    st.markdown(
+        """
+        <div class="bm-info-card">
+            <strong>Production monitoring:</strong>
+            track prediction drift, feature drift, data quality, recommendation
+            activity, latency, errors, and automated alerts.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     try:
@@ -1286,11 +1557,22 @@ with tab4:
 
 with tab5:
     st.subheader(
-        t["about_title"]
+        f"ℹ️ {t['about_title']}"
+    )
+
+    st.markdown(
+        """
+        <div class="bm-info-card">
+            <strong>Transparency & governance:</strong>
+            review model performance, data provenance, privacy safeguards,
+            human oversight, and system architecture.
+        </div>
+        """,
+        unsafe_allow_html=True
     )
 
     st.subheader(
-        t["model"]
+        f"🧠 {t['model']}"
     )
 
     if language == "English":
@@ -1326,7 +1608,7 @@ with tab5:
         )
 
     st.subheader(
-        t["data_provenance"]
+        f"🗂️ {t['data_provenance']}"
     )
 
     if language == "English":
@@ -1354,7 +1636,7 @@ with tab5:
     st.divider()
 
     st.subheader(
-        t["privacy_notice"]
+        f"🛡️ {t['privacy_notice']}"
     )
 
     if language == "English":
@@ -1394,7 +1676,7 @@ with tab5:
     st.divider()
 
     st.subheader(
-        t["privacy_minimization"]
+        f"🔒 {t['privacy_minimization']}"
     )
 
     if language == "English":
@@ -1420,7 +1702,7 @@ with tab5:
         )
 
     st.subheader(
-        t["human_review"]
+        f"👤 {t['human_review']}"
     )
 
     if language == "English":
@@ -1448,7 +1730,7 @@ with tab5:
     st.divider()
 
     st.subheader(
-        t["system_architecture"]
+        f"🏗️ {t['system_architecture']}"
     )
 
     st.graphviz_chart(
@@ -1459,7 +1741,7 @@ with tab5:
     st.divider()
 
     st.subheader(
-        t["project_documentation"]
+        f"📚 {t['project_documentation']}"
     )
 
     st.markdown(
