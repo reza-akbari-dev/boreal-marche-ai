@@ -768,15 +768,15 @@
     },
     {
         "antecedent_codes": [
-            "20725",
-            "22384"
+            "22384",
+            "20725"
         ],
         "consequent_codes": [
             "20727"
         ],
         "antecedent_products": [
-            "LUNCH BAG RED SPOTTY",
-            "LUNCHBAG PINK RETROSPOT"
+            "LUNCHBAG PINK RETROSPOT",
+            "LUNCH BAG RED SPOTTY"
         ],
         "consequent_products": [
             "LUNCH BAG BLACK SKULL."
@@ -821,15 +821,15 @@
     },
     {
         "antecedent_codes": [
-            "20727",
-            "22384"
+            "22384",
+            "20727"
         ],
         "consequent_codes": [
             "20725"
         ],
         "antecedent_products": [
-            "LUNCH BAG BLACK SKULL.",
-            "LUNCHBAG PINK RETROSPOT"
+            "LUNCHBAG PINK RETROSPOT",
+            "LUNCH BAG BLACK SKULL."
         ],
         "consequent_products": [
             "LUNCH BAG RED SPOTTY"
